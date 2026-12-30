@@ -6,6 +6,7 @@ CONTRIBUTING.md
 README.md
 SKILL.md
 CLAUDE.md
+HANDOFF.md
 wrangler.jsonc
 .assetsignore
 schema.sql
