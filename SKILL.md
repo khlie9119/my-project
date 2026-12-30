@@ -1,51 +1,78 @@
 ---
 name: the-lounge-collab-workflow
-description: Strict GitHub + Cloudflare collaboration workflow for The Lounge (khlie9119/my-project). Follow this whenever reading, editing, committing, or proposing updates in Claude Code, Codex, Antigravity, or any other AI coding tool.
+description: Strict GitHub Fork/PR + Cloudflare Workers/D1 collaboration workflow for 男人们的秘密花园 (khlie9119/my-project). Read and follow this whenever editing, reviewing, committing, or proposing updates in Claude Code, Codex, Antigravity, Cursor, or any other AI coding tool.
 ---
 
-# The Lounge · 小圈子 — Collaboration Workflow Skill
+# 男人们的秘密花园 (The Lounge) — Collaboration Workflow Skill
 
-This repository is the **single source of truth** for **The Lounge · 小圈子**.
+This repository is the **single source of truth** for **男人们的秘密花园** (`khlie9119/my-project`).
 
-- **Official GitHub Repo:** `https://github.com/khlie9119/my-project.git`
-- **Live Site (`main`):** Deployed automatically via Cloudflare Workers (configured in `wrangler.jsonc`, project name `doomsday-garden`)
-- **Main App File:** `index.html` (standalone HTML/CSS/JS; no build step required)
+- **Upstream GitHub Repo:** `https://github.com/khlie9119/my-project` (public)
+- **Live Site (`main`):** `https://doomsday-garden.lierencekh.workers.dev/` (auto-deployed via Cloudflare Workers project `doomsday-garden`)
+- **Frontend Entry:** `index.html` (standalone HTML/CSS/JS; no build step required)
+- **Backend API & DB:** `src/worker.js` (`/api/*`) + `schema.sql` (Cloudflare D1 binding name: `DB`)
 - **Reviewer / Approver:** `khlie9119` (KH)
 
-## Non-Negotiable Rules
-1. **Never commit, push, force-push, or merge directly to `main`.**
-2. **Never deploy manually to Cloudflare** or create separate competing Cloudflare sites/copies. Production syncs **automatically** when `khlie9119` approves and merges a Pull Request into `main`.
-3. **Never delete or break** `wrangler.jsonc`, `.assetsignore`, `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `CONTRIBUTING.md`, or `.github/pull_request_template.md` unless explicitly instructed by `khlie9119`.
-4. **Keep changes focused** on the requested task. Preserve existing features (including the avatar/Nayuta walker feature and all circle, feed, comment, planner, hobby, and outing features).
-5. **Every update requires approval before going live.** Always stop at opening/sharing a Pull Request targeting `main`.
+---
 
-## Step-by-Step Flow (Every Update)
+## 1. Non-Negotiable Rules
+1. **Never commit, push, force-push, or merge directly to `main`.** `main` is protected by branch protection rules (PR required, approval required, required Cloudflare check).
+2. **Fork + Feature Branch + PR workflow for contributors.** If you do not have direct push access (or are a friend contributing), work only inside your **own Fork** and a dedicated feature branch named `<your-name>/<short-topic>` (e.g., `jason/add-emoji-picker`, `vernon/fix-mobile-layout`).
+3. **Never manually deploy to Cloudflare** or create competing Cloudflare copies. Production updates **automatically** when `khlie9119` approves and merges a Pull Request into `main`.
+4. **Never commit secrets.** This is a **public** repository — never hardcode or commit passwords, circle passcodes (`LOUNGE_PASSCODE`), API keys, tokens, or private emails.
+5. **Never delete or break** `wrangler.jsonc`, `.assetsignore`, `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, `HANDOFF.md`, `CONTRIBUTING.md`, or `.github/pull_request_template.md` unless explicitly instructed by `khlie9119`.
+6. **Always stop at opening/sharing a Pull Request targeting `main`** and wait for `khlie9119`'s review and approval.
 
-### 1. Start from the latest `main`
-If you don't have the repo yet:
-```bash
-git clone https://github.com/khlie9119/my-project.git
-cd my-project
-```
-*(If you don't have direct push access, **Fork** `khlie9119/my-project` on GitHub first, clone your fork, and open your Pull Request against `khlie9119/my-project` `main`.)*
+---
 
-If you already have it locally:
+## 2. Cloudflare Workers & D1 Red Lines
+- **Keep `wrangler.jsonc` intact:** preserve `"previews": {}`, `"main": "src/worker.js"`, `"assets.binding": "ASSETS"`, and `"assets.run_worker_first": ["/api/*"]`.
+- **Never add a fake or placeholder `database_id` to `wrangler.jsonc`** — it breaks Cloudflare PR preview builds.
+- **Keep the D1 binding variable name as `DB`** (`src/worker.js` expects `env.DB`).
+- **Preserve graceful `localStorage` fallback** in `index.html` when opened directly via `file://` or when D1 is not bound.
+
+---
+
+## 3. Preserve Existing Features & Style
+When modifying `index.html`, keep all existing features and design language intact unless explicitly asked to change them:
+- **Theme & layout:** Cyber-Lounge dark neon-glass theme (`#060b16` base, radial auroras, micro-grid, glassmorphic cards, floating pill dock tabs), responsive on both **mobile and desktop**.
+- **Bilingual convention:** keep Chinese / English labels consistent with `tr(zh, en)`.
+- **Core features:** `男人们的秘密花园` branding, circle/feed/comments/planner/hobby/outing features, cartoon avatar customizer + `256x256` photo auto-crop (`cropAvatarPhoto()`), inline neon-framed SVG emblem, 6-scene glamorous lady walker (`女神的休闲时光`), topbar cloud sync pill, passcode unlock modal, and optimistic conflict merge (`currentMemberId`, `activeTab`, `language` stay device-local).
+
+---
+
+## 4. Step-by-Step Workflow (Every Update)
+
+### Step 1: Read rules & sync latest upstream `main`
+Before making ANY edit, read `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, and `HANDOFF.md` (if present).
+
+If you haven't cloned yet (recommended **Fork** flow for friends):
+1. Open `https://github.com/khlie9119/my-project` and click **Fork**.
+2. Clone **your fork** locally:
+   ```bash
+   git clone https://github.com/<your-github-username>/my-project.git
+   cd my-project
+   git remote add upstream https://github.com/khlie9119/my-project.git
+   ```
+
+Sync latest `main` before starting:
 ```bash
 git checkout main
-git pull origin main
+git pull upstream main   # or: git pull origin main (if working directly on owner's repo)
 ```
 
-### 2. Create your own branch
-Use `<your-name>/<short-topic>` (for example, `vernon/fix-mobile-layout`, `j/avatar-expression`):
+### Step 2: Create a feature branch
 ```bash
 git checkout -b <your-name>/<short-topic>
 ```
 
-### 3. Make edits and verify locally
-- Edit `index.html` (or only the files relevant to your task).
-- Open `index.html` in a browser to verify there are no broken screens or console errors.
+### Step 3: Edit focused files & self-check
+- Keep changes focused on the user's request; avoid deleting unrelated CSS/JS blocks.
+- Verify `index.html` opens cleanly in a browser with no broken layout or console errors.
+- Check JS / Worker syntax locally if Node.js or `wrangler` is installed; if not installed, state clearly that syntax verification should be confirmed in Cloudflare build logs.
 
-### 4. Commit and push **your branch only**
+### Step 4: Commit & push your branch ONLY
+Confirm the user approves the changes, then:
 ```bash
 git status
 git add .
@@ -53,12 +80,16 @@ git commit -m "<clear summary of what changed>"
 git push -u origin <your-name>/<short-topic>
 ```
 
-### 5. Open a Pull Request (PR) and wait for approval
-- On GitHub, click **Compare & pull request** targeting **`main`**.
-- Fill out the PR checklist (`.github/pull_request_template.md`).
-- Test the automatic **Cloudflare Preview URL** shown on the deployment/PR if enabled.
-- **Stop here and wait for `khlie9119` to review and approve.** Do **not** merge it yourself.
-- Once `khlie9119` approves and merges into `main`, **Cloudflare automatically updates the live production site**.
+### Step 5: Hand off for Pull Request & approval
+After pushing, give the user:
+1. A short summary of **which files and features changed**.
+2. The exact **Pull Request (PR) target**:
+   - **Base repository / branch:** `khlie9119/my-project` → `main`
+   - **Head repository / branch:** your fork → `<your-name>/<short-topic>`
+   - Fill out `.github/pull_request_template.md`.
+3. A reminder to wait for the Cloudflare check **`Workers Builds: doomsday-garden`** to turn green (`✓`) and test the **Preview URL**, then **stop and wait for `khlie9119` to review, approve, and merge**. Once merged, Cloudflare automatically updates `https://doomsday-garden.lierencekh.workers.dev/`.
 
-## Quick Summary for AI Agents (Claude Code / Codex / Antigravity)
-> Read this file before touching any code. Always sync `main`, create a `<name>/<topic>` branch, keep existing features intact, commit and push only to that branch, instruct the user to open a Pull Request to `main`, and stop for `khlie9119`'s approval. Never push to `main` or manually deploy to Cloudflare.
+---
+
+## Quick Prompt for Friends
+> 先读取仓库里的 `SKILL.md`（和 `AGENTS.md` / `HANDOFF.md`），严格按里面的 Fork + 分支 + PR 规则和 Cloudflare D1 红线，协助我修改「男人们的秘密花园」。
