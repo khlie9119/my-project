@@ -1390,6 +1390,52 @@ textarea::placeholder, input::placeholder { color: #64748b !important; }
 #lounge-walker { filter: drop-shadow(0 6px 14px rgba(244, 63, 94, .28)); }
 #lounge-walker .nw-glint { animation: lw-sparkle 2.4s ease-in-out infinite; transform-origin: 110px 53px; }
 @keyframes lw-sparkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.18) rotate(16deg); } }
+
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.sync-pill:hover {
+  transform: translateY(-1px);
+  border-color: rgba(34, 211, 238, 0.7);
+  background: rgba(15, 23, 42, 0.92);
+}
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+.sync-pill.is-cloud .sync-dot {
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+}
+.sync-pill.is-syncing .sync-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+  animation: syncPulse 1s ease-in-out infinite;
+}
+.sync-pill.is-locked .sync-dot,
+.sync-pill.is-error .sync-dot {
+  background: #fb7185;
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.9);
+}
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.8); }
+}
 </style></head><body><div id="app"></div>
 <button id="lounge-walker" type="button" hidden aria-label="Pause Lounge Lady"><svg xmlns="http://www.w3.org/2000/svg" width="124" height="144" viewBox="0 0 124 144" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true">
  <defs>
@@ -2074,6 +2120,7 @@ function loadStore() {
 function saveStore() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    if (window.__loungeCloudNotifySave) window.__loungeCloudNotifySave();
     return true;
   } catch (error) {
     console.error('The Lounge could not save local data:', error);
@@ -2164,6 +2211,7 @@ function renderHeader() {
       <a class="brand" href="#home" aria-label="男人们的秘密花园 home"><span class="brand-mark">秘</span><span><strong>男人们的秘密花园</strong><small>小圈子 · a little place to belong</small></span></a>
       <div class="top-actions">
         <label class="circle-picker"><span class="sr-only">${tr('切换圈子', 'Switch circle')}</span><select id="circle-select" aria-label="${tr('切换圈子', 'Switch circle')}">${store.circles.map((c) => `<option value="${esc(c.id)}" ${c.id === circle.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+        <button type="button" class="sync-pill" id="cloud-sync-pill" onclick="window.__loungeCloudSyncClick && window.__loungeCloudSyncClick()" title="${tr('\u70b9\u51fb\u7acb\u5373\u540c\u6b65\u4e91\u7aef\u6570\u636e', 'Click to sync cloud data')}"><span class="sync-dot"></span><span id="cloud-sync-label">${tr('\u68c0\u6d4b\u4e2d', 'Checking')}</span></button>
         <span class="member-count" title="${tr('圈内成员', 'Circle members')}">🔒 ${circle.members.length}/${circle.capacity}</span>
         <button class="button button-ghost language-button" data-action="language">${store.language === 'zh' ? 'EN' : '华语'}</button>
         ${installButton}
@@ -4038,5 +4086,372 @@ function startLoungeWalk() {
 }
 startLoungeWalk();
 
+
+// ---- Cloudflare D1 Cloud Sync ----
+(function initLoungeCloudSync() {
+  const PASSCODE_KEY = 'lounge_cloud_passcode_v1';
+  const POLL_MS = 12000;
+  const PUSH_DEBOUNCE_MS = 450;
+
+  const state = {
+    mode: 'checking',
+    version: 0,
+    updatedAt: 0,
+    passcodeRequired: false,
+    passcode: '',
+    syncing: false,
+    dirty: false,
+    suppressPush: false,
+    pushTimer: null,
+    pollTimer: null
+  };
+
+  try { state.passcode = localStorage.getItem(PASSCODE_KEY) || ''; } catch {}
+
+  function updatePill() {
+    const pill = document.getElementById('cloud-sync-pill');
+    const label = document.getElementById('cloud-sync-label');
+    if (!pill || !label) return;
+    pill.classList.remove('is-cloud', 'is-syncing', 'is-locked', 'is-error');
+    if (state.syncing) {
+      pill.classList.add('is-syncing');
+      label.textContent = tr('\u540c\u6b65\u4e2d', 'Syncing');
+      return;
+    }
+    if (state.mode === 'cloud') {
+      pill.classList.add('is-cloud');
+      label.textContent = tr('\u4e91\u7aef\u540c\u6b65', 'Cloud');
+      pill.title = tr('\u5df2\u8fde\u63a5 Cloudflare D1 \u4e91\u7aef\uff0c\u70b9\u51fb\u7acb\u5373\u5237\u65b0', 'Connected to Cloudflare D1. Click to sync now.');
+    } else if (state.mode === 'locked') {
+      pill.classList.add('is-locked');
+      label.textContent = tr('\u8f93\u5165\u6697\u53f7', 'Passcode');
+      pill.title = tr('\u70b9\u51fb\u8f93\u5165\u5708\u5b50\u6697\u53f7\u89e3\u9501\u4e91\u7aef\u540c\u6b65', 'Click to enter circle passcode');
+    } else if (state.mode === 'error') {
+      pill.classList.add('is-error');
+      label.textContent = tr('\u5f85\u91cd\u8bd5', 'Retry');
+      pill.title = tr('\u4e91\u7aef\u540c\u6b65\u6682\u65f6\u5931\u8d25\uff0c\u70b9\u51fb\u91cd\u8bd5', 'Cloud sync error. Click to retry.');
+    } else {
+      label.textContent = tr('\u672c\u5730\u6a21\u5f0f', 'Local');
+      pill.title = tr('\u5f53\u524d\u4ec5\u4fdd\u5b58\u5728\u672c\u6d4f\u89c8\u5668', 'Saved only in this browser');
+    }
+  }
+
+  function snapshotPrefs() {
+    const memberByCircle = {};
+    if (store && Array.isArray(store.circles)) {
+      for (const c of store.circles) {
+        if (c && c.id && c.currentMemberId) memberByCircle[c.id] = c.currentMemberId;
+      }
+    }
+    return {
+      activeCircleId: store ? store.activeCircleId : null,
+      activeTab: store ? store.activeTab : 'feed',
+      language: store ? store.language : 'zh',
+      memberByCircle
+    };
+  }
+
+  function applyPrefs(target, prefs) {
+    if (!target || !prefs) return target;
+    target.language = prefs.language === 'en' ? 'en' : 'zh';
+    target.activeTab = ['feed', 'outing', 'archive'].includes(prefs.activeTab) ? prefs.activeTab : 'feed';
+    if (target.circles.some((c) => c.id === prefs.activeCircleId)) {
+      target.activeCircleId = prefs.activeCircleId;
+    }
+    for (const c of target.circles) {
+      const savedMemberId = prefs.memberByCircle && prefs.memberByCircle[c.id];
+      if (savedMemberId && c.members.some((m) => m.id === savedMemberId && !isDev(m))) {
+        c.currentMemberId = savedMemberId;
+      }
+    }
+    return target;
+  }
+
+  function mergeById(primary = [], secondary = []) {
+    const map = new Map();
+    for (const item of secondary) {
+      if (item && item.id) map.set(item.id, item);
+    }
+    for (const item of primary) {
+      if (item && item.id) map.set(item.id, item);
+    }
+    return Array.from(map.values());
+  }
+
+  function mergePosts(localPosts = [], remotePosts = []) {
+    const map = new Map();
+    for (const p of remotePosts) {
+      if (p && p.id) map.set(p.id, { ...p });
+    }
+    for (const p of localPosts) {
+      if (!p || !p.id) continue;
+      const existing = map.get(p.id);
+      if (!existing) {
+        map.set(p.id, { ...p });
+      } else {
+        const replies = mergeById(p.replies || [], existing.replies || []);
+        const reactions = Array.isArray(p.reactions) || Array.isArray(existing.reactions)
+          ? mergeById(
+              (p.reactions || []).map((r, i) => ({ ...r, id: r.id || `${r.emoji || ''}_${r.memberId || i}` })),
+              (existing.reactions || []).map((r, i) => ({ ...r, id: r.id || `${r.emoji || ''}_${r.memberId || i}` }))
+            )
+          : [];
+        map.set(p.id, { ...existing, ...p, replies, reactions });
+      }
+    }
+    return Array.from(map.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }
+
+  function mergeStores(localRaw, remoteRaw) {
+    const prefs = snapshotPrefs();
+    const localN = normalizeStore(localRaw);
+    const remoteN = normalizeStore(remoteRaw);
+    const circleMap = new Map();
+    for (const rc of remoteN.circles) circleMap.set(rc.id, rc);
+    for (const lc of localN.circles) {
+      const rc = circleMap.get(lc.id);
+      if (!rc) {
+        circleMap.set(lc.id, lc);
+      } else {
+        circleMap.set(lc.id, {
+          ...rc,
+          ...lc,
+          members: mergeById(lc.members, rc.members),
+          posts: mergePosts(lc.posts, rc.posts),
+          activities: mergeById(lc.activities || [], rc.activities || []),
+          archives: mergeById(lc.archives || [], rc.archives || [])
+        });
+      }
+    }
+    const merged = normalizeStore({
+      ...remoteN,
+      circles: Array.from(circleMap.values())
+    });
+    return applyPrefs(merged, prefs);
+  }
+
+  function apiHeaders(extra = {}) {
+    const h = { ...extra };
+    if (state.passcode) h['x-lounge-passcode'] = state.passcode;
+    return h;
+  }
+
+  function applyRemoteStore(remoteData, version, updatedAt) {
+    const prefs = snapshotPrefs();
+    const next = applyPrefs(normalizeStore(remoteData), prefs);
+    state.suppressPush = true;
+    store = next;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
+    state.suppressPush = false;
+    state.version = Number(version) || 0;
+    state.updatedAt = Number(updatedAt) || 0;
+    state.dirty = false;
+    if (!document.querySelector('dialog[open]')) {
+      renderAll();
+    } else {
+      updatePill();
+    }
+  }
+
+  function openPasscodePrompt(message) {
+    const existing = document.getElementById('lounge-passcode-dialog');
+    if (existing) existing.remove();
+    const dlg = document.createElement('dialog');
+    dlg.id = 'lounge-passcode-dialog';
+    dlg.style.cssText = 'max-width:360px;width:92%;padding:22px;border-radius:20px;border:1px solid rgba(34,211,238,.45);background:rgba(15,23,42,.96);color:#f1f5f9;box-shadow:0 24px 60px rgba(0,0,0,.6);';
+    dlg.innerHTML = `
+      <form method="dialog" id="lounge-passcode-form" style="display:flex;flex-direction:column;gap:12px;">
+        <h3 style="margin:0;font-size:18px;">\u{1F510} ${tr('\u8f93\u5165\u79d8\u5bc6\u82b1\u56ed\u6697\u53f7', 'Enter Circle Passcode')}</h3>
+        <p style="margin:0;font-size:13px;color:#94a3b8;line-height:1.5;">${esc(message || tr('\u8f93\u5165\u4e00\u6b21\u5373\u53ef\u89e3\u9501\u4e0e\u670b\u53cb\u7684\u4e91\u7aef\u5b9e\u65f6\u540c\u6b65\u3002', 'Enter once to unlock shared cloud sync with friends.'))}</p>
+        <input id="lounge-passcode-input" type="password" autocomplete="off" placeholder="${tr('\u5708\u5b50\u6697\u53f7', 'Passcode')}" style="padding:10px 12px;border-radius:12px;border:1px solid rgba(148,163,184,.35);background:rgba(2,6,23,.85);color:#fff;font-size:15px;"/>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
+          <button type="button" id="lounge-passcode-cancel" class="button button-ghost">${tr('\u5148\u7528\u672c\u5730', 'Local only')}</button>
+          <button type="submit" class="button button-primary">${tr('\u89e3\u9501\u540c\u6b65', 'Unlock')}</button>
+        </div>
+      </form>`;
+    document.body.appendChild(dlg);
+    dlg.querySelector('#lounge-passcode-cancel').onclick = () => dlg.close();
+    dlg.querySelector('#lounge-passcode-form').onsubmit = async (ev) => {
+      ev.preventDefault();
+      const val = (dlg.querySelector('#lounge-passcode-input').value || '').trim();
+      if (!val) return;
+      state.passcode = val;
+      try { localStorage.setItem(PASSCODE_KEY, val); } catch {}
+      dlg.close();
+      await pullFromCloud(true);
+    };
+    dlg.showModal();
+  }
+
+  async function pullFromCloud(forceToast = false) {
+    if (state.syncing || state.mode === 'local') return;
+    if (typeof location !== 'undefined' && location.protocol === 'file:') {
+      state.mode = 'local';
+      updatePill();
+      return;
+    }
+    state.syncing = true;
+    updatePill();
+    try {
+      const res = await fetch('/api/state', { headers: apiHeaders() });
+      if (res.status === 401) {
+        state.mode = 'locked';
+        state.passcodeRequired = true;
+        state.syncing = false;
+        updatePill();
+        if (forceToast) openPasscodePrompt(tr('\u6697\u53f7\u4e0d\u6b63\u786e\uff0c\u8bf7\u91cd\u8bd5\u3002', 'Wrong passcode, please try again.'));
+        return;
+      }
+      if (res.status === 503) {
+        state.mode = 'local';
+        state.syncing = false;
+        updatePill();
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.json();
+      state.mode = 'cloud';
+      state.syncing = false;
+
+      if (!body.data) {
+        state.version = 0;
+        await pushToCloud(false);
+        if (forceToast) toast(tr('\u5df2\u521d\u59cb\u5316\u4e91\u7aef\u5171\u4eab\u6570\u636e\uff01', 'Cloud sync initialized!'));
+        return;
+      }
+
+      if (body.version > state.version || forceToast) {
+        if (state.dirty) {
+          const merged = mergeStores(store, body.data);
+          applyRemoteStore(merged, body.version, body.updatedAt);
+          await pushToCloud(false);
+        } else {
+          applyRemoteStore(body.data, body.version, body.updatedAt);
+        }
+        if (forceToast) toast(tr('\u5df2\u540c\u6b65\u5230\u6700\u65b0\u4e91\u7aef\u52a8\u6001\u3002', 'Synced latest cloud updates.'));
+      } else {
+        updatePill();
+      }
+    } catch (error) {
+      console.warn('Cloud pull failed:', error);
+      state.mode = 'error';
+      state.syncing = false;
+      updatePill();
+    }
+  }
+
+  async function pushToCloud(retryOnConflict = true) {
+    if (state.mode !== 'cloud' || state.suppressPush) return;
+    clearTimeout(state.pushTimer);
+    state.syncing = true;
+    updatePill();
+    try {
+      const res = await fetch('/api/state', {
+        method: 'PUT',
+        headers: apiHeaders({ 'content-type': 'application/json' }),
+        body: JSON.stringify({
+          baseVersion: state.version,
+          data: store
+        })
+      });
+      if (res.status === 401) {
+        state.mode = 'locked';
+        state.syncing = false;
+        updatePill();
+        openPasscodePrompt();
+        return;
+      }
+      if (res.status === 409 && retryOnConflict) {
+        const conflict = await res.json();
+        const merged = mergeStores(store, conflict.data || store);
+        state.suppressPush = true;
+        store = merged;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch {}
+        state.suppressPush = false;
+        state.version = Number(conflict.version) || state.version;
+        state.syncing = false;
+        if (!document.querySelector('dialog[open]')) renderAll();
+        await pushToCloud(false);
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const body = await res.json();
+      state.version = Number(body.version) || state.version + 1;
+      state.updatedAt = Number(body.updatedAt) || Date.now();
+      state.dirty = false;
+      state.syncing = false;
+      updatePill();
+    } catch (error) {
+      console.warn('Cloud push failed:', error);
+      state.mode = 'error';
+      state.syncing = false;
+      updatePill();
+    }
+  }
+
+  function schedulePush() {
+    if (state.suppressPush || state.mode !== 'cloud') return;
+    state.dirty = true;
+    clearTimeout(state.pushTimer);
+    state.pushTimer = setTimeout(() => pushToCloud(true), PUSH_DEBOUNCE_MS);
+  }
+
+  async function bootstrapCloud() {
+    if (typeof location === 'undefined' || location.protocol === 'file:') {
+      state.mode = 'local';
+      updatePill();
+      return;
+    }
+    try {
+      const res = await fetch('/api/status', { cache: 'no-store' });
+      if (!res.ok) {
+        state.mode = 'local';
+        updatePill();
+        return;
+      }
+      const status = await res.json();
+      if (!status.cloud) {
+        state.mode = 'local';
+        updatePill();
+        return;
+      }
+      state.passcodeRequired = Boolean(status.passcodeRequired);
+      if (state.passcodeRequired && !state.passcode) {
+        state.mode = 'locked';
+        updatePill();
+        openPasscodePrompt();
+        return;
+      }
+      state.mode = 'cloud';
+      await pullFromCloud(false);
+      state.pollTimer = setInterval(() => {
+        if (!document.hidden && state.mode === 'cloud' && !state.dirty) {
+          pullFromCloud(false);
+        }
+      }, POLL_MS);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && state.mode === 'cloud' && !state.dirty) {
+          pullFromCloud(false);
+        }
+      });
+    } catch {
+      state.mode = 'local';
+      updatePill();
+    }
+  }
+
+  window.__loungeCloudNotifySave = schedulePush;
+  window.__loungeCloudSyncClick = () => {
+    if (state.mode === 'locked') {
+      openPasscodePrompt();
+    } else if (state.mode === 'local') {
+      bootstrapCloud();
+    } else {
+      pullFromCloud(true);
+    }
+  };
+
+  setTimeout(bootstrapCloud, 80);
+})();
 </script>
 </body></html>
