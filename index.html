@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f1e7">
 <meta name="description" content="A quiet, private place for your little circle.">
-<title>The Lounge · 小圈子</title>
+<title>男人们的秘密花园 · 小圈子</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
@@ -1084,20 +1084,29 @@ thead .good-col{border-radius:13px 13px 0 0}
  .nb-again{display:none}
  .nb-caption{margin-top:18px;margin-bottom:12px}
 }
+/* Avatar Customizer */
+.avatar-customizer-preview{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--paper-2,#f7f3e8);border:1px solid var(--line,#e2dac8);margin-bottom:10px}
+.avatar-preview-box{width:84px;height:94px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:linear-gradient(145deg,#fff,#efe7d4);border:1px solid var(--line,#e2dac8);flex:none}
+.avatar-preview-meta strong{display:block;font-size:15px}
+.avatar-preview-meta small{color:#687368;font-size:12px;line-height:1.4;display:block;margin-top:2px}
+.avatar-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.avatar-style-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#485647}
+.avatar-style-grid select{padding:8px 8px;border-radius:10px;border:1px solid var(--line,#d8cfbc);background:#fff;font:inherit;font-size:13px;color:inherit}
+@media(max-width:480px){.avatar-style-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><div id="app"></div>
-<button id="lounge-walker" type="button" hidden aria-label="Pause Nayuta"><svg xmlns="http://www.w3.org/2000/svg" width="124" height="144" viewBox="0 0 124 144" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true">
+<button id="lounge-walker" type="button" hidden aria-label="Pause Lounge Lady"><svg xmlns="http://www.w3.org/2000/svg" width="124" height="144" viewBox="0 0 124 144" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true">
  <defs>
-  <linearGradient id="nw-silk" x1="0" x2=".18" y2="1">
-   <stop stop-color="#fff"/><stop offset=".32" stop-color="#ece8ff"/><stop offset=".74" stop-color="#b9b3e0"/><stop offset="1" stop-color="#8e97cd"/>
+  <linearGradient id="nw-silk" x1="0" x2=".2" y2="1">
+   <stop stop-color="#5e2033"/><stop offset=".34" stop-color="#3c1524"/><stop offset=".74" stop-color="#240c16"/><stop offset="1" stop-color="#18080f"/>
   </linearGradient>
-  <linearGradient id="nw-fringe" x2=".1" y2="1">
-   <stop stop-color="#fff"/><stop offset=".25" stop-color="#dfd6f7"/><stop offset=".72" stop-color="#c6b8e4"/><stop offset="1" stop-color="#e5dbf6"/>
+  <linearGradient id="nw-fringe" x2=".15" y2="1">
+   <stop stop-color="#7a2c42"/><stop offset=".28" stop-color="#4e1a2b"/><stop offset=".72" stop-color="#2f101d"/><stop offset="1" stop-color="#4b1b2c"/>
   </linearGradient>
-  <linearGradient id="nw-sea" x2=".08" y2="1">
-   <stop stop-color="#11365e"/><stop offset=".5" stop-color="#1f8ab6"/><stop offset=".88" stop-color="#69f6ff"/><stop offset="1" stop-color="#baffff"/>
+  <linearGradient id="nw-sea" x2=".1" y2="1">
+   <stop stop-color="#2b120e"/><stop offset=".45" stop-color="#9b5524"/><stop offset=".85" stop-color="#f2b866"/><stop offset="1" stop-color="#ffe7b0"/>
   </linearGradient>
-  <linearGradient id="nw-sash" x2="1" y2=".68">
-   <stop stop-color="#a9edff"/><stop offset=".5" stop-color="#fafaff"/><stop offset="1" stop-color="#93a0d8"/>
+  <linearGradient id="nw-sash" x2="1" y2=".75">
+   <stop stop-color="#e53958"/><stop offset=".5" stop-color="#ad1432"/><stop offset="1" stop-color="#68091f"/>
   </linearGradient>
  <linearGradient id="nw-gold" x2=".2" y2="1">
  <stop stop-color="#fff5ac"/><stop offset=".35" stop-color="#ffd04c"/><stop offset=".68" stop-color="#ff9842"/><stop offset="1" stop-color="#ff6172"/>
@@ -1135,35 +1144,35 @@ thead .good-col{border-radius:13px 13px 0 0}
   <g class="nw-hair">
    <path d="M39 31C5 43 32 84 4 101Q15 104 23 99L17 108Q37 109 55 85Q89 103 112 87Q101 82 100 61Z" fill="url(#nw-silk)"/>
    <path d="M35 56Q30 91 11 100Q27 96 35 83L25 104Q41 100 52 83ZM86 78Q99 89 108 88L85 92Z" fill="#f9fbff" stroke="none"/>
-   <path d="M33 80Q25 101 16 104L27 103L29 109L46 86Z" fill="#7fd8ef" stroke-width="1.6"/>
+   <path d="M33 80Q25 101 16 104L27 103L29 109L46 86Z" fill="#c72c50" stroke-width="1.6"/>
   </g>
   <g class="nw-leg nw-far">
-   <path d="M65 108L76 107L75 129L67 130Z" fill="#e2e0f4"/>
-   <path d="M65 122L76 121L77 128Q87 130 83 136Q81 138 65 137Z" fill="#3b3553"/>
-   <path d="M68 126L74 125" stroke="#76dfef"/>
+   <path d="M66 106L74 106L72.5 126L67.5 126Z" fill="#f3d2c1"/>
+   <path d="M67 124L73 124L76 130Q83 132 82 135.5Q79 137 68 135.5L68 130L66.5 136.5L65 136.5Z" fill="#1e151d"/>
+   <path d="M70 135.5L80 135.5" stroke="#d91e43" stroke-width="1.6"/>
   </g>
   <g class="nw-leg nw-near">
-   <path d="M49 108L60 109L59 130L51 130Z" fill="#fff"/>
-   <path d="M49 122L60 122L61 128Q70 131 67 136Q65 139 49 137Z" fill="#35304d"/>
-   <path d="M52 126L58 126" stroke="#9aedfc"/>
+   <path d="M51 106L59 107L57.5 127L52.5 127Z" fill="#fbe0d0"/>
+   <path d="M52 125L58 125L61 131Q68 133 67 136.5Q64 138 53 136.5L53 131L51.5 137.5L50 137.5Z" fill="#1a1219"/>
+   <path d="M55 136.5L65 136.5" stroke="#e62b50" stroke-width="1.7"/>
   </g>
   <g class="nw-bob">
    <g class="nw-arm nw-far">
-    <path d="M74 84Q82 81 84 92L87 101L77 105L69 90Z" fill="#ebe8fa"/>
-    <path d="M77 100L86 97Q94 109 86 111Q80 112 77 100Z" fill="#42375c"/>
+    <path d="M74 84Q81 82 83 92L86 101L79 103L72 90Z" fill="#f3d2c1"/>
+    <path d="M78 99L86 97Q91 107 85 109Q80 110 78 99Z" fill="#211622"/>
    </g>
-   <path d="M56 77L41 87L49 94Q48 103 38 111Q59 122 86 112L76 93L81 86L71 77Z" fill="#393451"/>
-   <path d="M48 91Q54 95 55 101L45 114L32 110Q42 101 42 87ZM72 87L76 99L83 112L91 109L80 89Z" fill="url(#nw-sash)"/>
-   <path d="M48 101Q65 106 78 100M54 104L51 112M68 105L70 114" stroke="#8a84b6" stroke-width="1.9"/>
-   <path d="M39 110Q60 121 86 111" stroke="#cbc2ee" stroke-width="2.4"/>
-   <path d="M44 82L63 98L79 83" fill="#fff"/>
-   <path d="M53 88Q54 100 64 96Q71 99 76 89Q71 87 64 92Q59 86 53 88Z" fill="#2ac6cf" stroke-width="1.8"/>
-   <path d="M64 91L68 95L64 100L60 95Z" fill="#ffe187" stroke-width="1.5"/>
+   <path d="M55 77L45 86L49 96Q44 104 42 112Q62 118 82 111Q80 103 75 96L79 86L71 77Z" fill="url(#nw-sash)"/>
+   <path d="M52 79Q63 87 74 79L73 84Q63 90 53 84Z" fill="#fae0d0" stroke-width="1.8"/>
+   <path d="M49 96Q63 101 76 96" stroke="#f6c768" stroke-width="3.2"/>
+   <rect x="60" y="94.5" width="6" height="5" rx="1.2" fill="#ffe294" stroke="#8d5c16" stroke-width="1.2"/>
+   <path d="M72 100L76 112" stroke="#fbe0d0" stroke-width="3.2" stroke-linecap="round"/>
+   <path d="M43 111Q61 117 70 112M75 112Q79 111 82 110" stroke="#ffd27d" stroke-width="1.9"/>
+   <path d="M61 85.5L63.5 89L66 85.5" stroke="#f5c96c" stroke-width="1.5" fill="none"/>
+   <circle cx="63.5" cy="90" r="2.2" fill="#ffe399" stroke="#8d5c16" stroke-width="1.1"/>
    <g class="nw-arm nw-near">
-    <path d="M48 84Q39 80 37 92L35 101L46 104L52 88" fill="url(#nw-sash)"/>
-    <path d="M36 98L46 101Q45 112 38 111Q30 110 36 98Z" fill="#3d3653"/>
-    <path d="M35 97L46 100" stroke="#2e2447" stroke-width="4"/>
-    <path d="M35 97L46 100" stroke="#95ecfc" stroke-width="1.8"/>
+    <path d="M48 84Q41 81 39 92L37 101L45 103L51 88" fill="#fbe0d0"/>
+    <path d="M37 98L45 100Q44 109 39 109Q33 108 37 98Z" fill="#211622"/>
+    <path d="M37 97.5L45 100" stroke="#f6c768" stroke-width="2.1"/>
    </g>
    <g class="nw-head">
     <path d="M44 28C45 9 24 2 16 11C10 14 4 25 7 32C2 39 12 51 19 52Q30 53 44 28Z" fill="url(#nw-silk)"/>
@@ -1174,24 +1183,24 @@ thead .good-col{border-radius:13px 13px 0 0}
     <path d="M31 66C18 60 20 77 35 78Q45 89 71 88Q104 88 105 60L95 32L39 37Z" fill="#ffede5"/>
     <path d="M34 49Q70 68 104 55L98 32L44 33Z" fill="#f4c4c2" stroke="none"/>
     <g fill="#ffafb7" stroke="none" opacity=".75">
-     <ellipse cx="46" cy="72" rx="6.8" ry="3.4"/><ellipse cx="97" cy="71" rx="5.6" ry="3"/>
+     <ellipse cx="46" cy="72" rx="6.5" ry="3.1" fill="#e86f88"/><ellipse cx="97" cy="71" rx="5.5" ry="2.8" fill="#e86f88"/>
     </g>
     <g class="nw-eyes">
      <g>
       <ellipse cx="58" cy="64.2" rx="7.4" ry="9.3" fill="url(#nw-sea)"/>
-      <path d="M47 57Q52 60 55 56Q60 53 66 59Q57 55 51 62Z" fill="#312547" stroke-width="1.7"/>
+      <path d="M44 55Q51 58 55 54Q60 52 67 59Q57 54 50 61Z" fill="#1b0e18" stroke-width="1.8"/>
       <path d="M57 57L60 62L57 66L54 62Z" fill="white" stroke="none"/>
       <circle cx="61" cy="68" r="1.75" fill="white" stroke="none"/>
      </g>
      <g class="nw-open">
       <ellipse cx="91" cy="63.9" rx="6.4" ry="8.9" fill="url(#nw-sea)"/>
-      <path d="M84 58Q88 53 94 56Q98 58 100 56L96 61Q92 55 84 58Z" fill="#312547" stroke-width="1.6"/>
+      <path d="M84 58Q88 53 95 55Q100 56 104 54L97 60.5Q92 55 84 58Z" fill="#1b0e18" stroke-width="1.7"/>
       <path d="M90 57L93 61L90 65L87 61Z" fill="white" stroke="none"/>
       <circle cx="94" cy="68" r="1.5" fill="white" stroke="none"/>
      </g>
     </g>
     <path class="nw-wink" d="M83 66Q89 58 98 63L101 61" stroke-width="3.7"/>
-    <path class="nw-smile" d="M68 74Q74 76 80 73Q78 80 74 80Q70 80 68 74Z" fill="#ff839b" stroke-width="1.8"/>
+    <path class="nw-smile" d="M67 74Q71 71.5 74 73Q77 71.5 81 73.5Q78 80.5 74 80.5Q70 80.5 67 74Z" fill="#cf1e42" stroke="#5e0d20" stroke-width="1.7"/>
     <g class="nb-expressions" stroke="#322748" stroke-width="3.7">
  <g class="nb-rest" stroke-linecap="round">
   <path d="M48 64Q58 74 66 64M84 64Q91 73 99 63"/>
@@ -1209,10 +1218,10 @@ thead .good-col{border-radius:13px 13px 0 0}
     <path d="M62 13C42 14 23 33 26 51Q27 72 48 77Q38 66 42 42L46 52L59 51L58 42L62 52L78 52L82 42L82 51L94 50L96 39L99 52Q105 62 99 70Q110 65 110 53L113 60Q118 35 96 20Q80 10 62 13Z" fill="url(#nw-fringe)"/>
     <path d="M28 49Q29 26 55 17Q74 11 91 20Q64 14 51 28L51 23Q37 32 28 49ZM88 20Q106 28 112 46Q100 28 88 26Z" fill="white" stroke="none"/>
     <path d="M42 43L44 34M58 43L58 30M82 43L81 31M96 40L92 31M34 48Q31 62 41 71" stroke="#706595" stroke-width="1.45"/>
-    <path d="M53 18L64 10L73 15L82 10L94 20Q74 13 53 18Z" fill="#a285d5" stroke-width="2"/>
-    <path d="M32 76L37 80L33 86L29 80Z" fill="#abf4ff" stroke-width="1.8"/>
+    <path d="M53 18L64 11L73 15L82 11L94 20Q74 13 53 18Z" fill="#d9a84e" stroke="#6b4510" stroke-width="1.8"/>
+    <path d="M32 75L34.5 79M31.5 80A3.4 3.4 0 1 1 31.6 80Z" fill="#fff4cf" stroke="#d49c36" stroke-width="1.7"/>
     <g class="nw-clip">
-     <path d="M21 35C7 36 4 24 6 21Q15 22 21 32C20 22 28 16 31 16Q33 28 25 33C35 31 33 40 26 39L22 36C11 48 8 37 12 34Z" fill="#57ddef" stroke="#355174" stroke-width="1.9"/>
+     <path d="M21 35C9 34 6 23 11 19Q19 20 22 29C25 20 33 20 33 26Q29 33 23 34C29 37 25 43 20 39Z" fill="#e02348" stroke="#6d0e23" stroke-width="1.8"/>
      <path d="M10 26L20 34L28 22M22 34L20 39" stroke="white" stroke-width="2"/>
     </g>
    </g>
@@ -1602,7 +1611,7 @@ function sampleCircle() {
     }
   }
   return {
-    id: 'circle_main', name: 'The Lounge', description: '熟人之间的小天地。来聊聊近况，也约个饭。',
+    id: 'circle_main', name: '男人们的秘密花园', description: '熟人之间的小天地。来聊聊近况，也约个饭。',
     capacity: 15, wipeMode: 'sunday', nextResetAt: nextSundayReset(),
     members, currentMemberId: 'me', posts, notices: [
       { id: 'notice_1', title: '这里的规矩', body: '保持自在，也尊重彼此。私事留在圈内；有话好好说。', pinned: true, createdAt: now },
@@ -1621,10 +1630,16 @@ function cleanMember(member) {
   const id = clampText(member.id, 80);
   const name = clampText(member.name, 24);
   if (!id || !name) return null;
+  const hairStyles = ['short', 'spiky', 'parted', 'long', 'curly', 'buzz'];
+  const accessories = ['none', 'glasses', 'sunglasses', 'cap'];
+  const expressions = ['smile', 'cool', 'grin', 'wink'];
   return {
     id, name, bio: clampText(member.bio, 70), hobbies:Array.isArray(member.hobbies)?tidyHobbies(member.hobbies):undefined,
     shirt: colorOr(member.shirt, '#4f86c6'), pants: colorOr(member.pants, '#2c4c6b'),
     skin: colorOr(member.skin, '#e6b89c'), hair: colorOr(member.hair, '#3d2b1f'),
+    hairStyle: hairStyles.includes(member.hairStyle) ? member.hairStyle : 'short',
+    accessory: accessories.includes(member.accessory) ? member.accessory : 'none',
+    expression: expressions.includes(member.expression) ? member.expression : 'smile',
     joinedAt: Number.isFinite(Number(member.joinedAt)) ? Number(member.joinedAt) : Date.now()
   };
 }
@@ -1673,7 +1688,7 @@ function normalizeCircle(circle) {
   const devIndex=members.findIndex(isDev);
   if(devIndex>=0) members[devIndex]={...members[devIndex],name:'Jason',bio:''};
   return {
-    id: clampText(circle.id, 80) || uid('circle'), name: clampText(circle.name, 40) || 'My Circle',
+    id: clampText(circle.id, 80) || uid('circle'), name: (circle.id === 'circle_main' && circle.name === 'The Lounge') ? '男人们的秘密花园' : (clampText(circle.name, 40) || 'My Circle'),
     description: clampText(circle.description, 140), capacity, wipeMode: circle.wipeMode === 'manual' ? 'manual' : 'sunday',
     nextResetAt: Number.isFinite(Number(circle.nextResetAt)) ? Number(circle.nextResetAt) : nextSundayReset(),
     members, currentMemberId, posts, notices, availability, outings, archives, activityDemo:circle.activityDemo===true, friendSamples:circle.friendSamples===1?1:0,
@@ -1743,7 +1758,42 @@ function avatar(member, size = 48) {
   const pants = colorOr(m.pants, '#2c4c6b');
   const skin = colorOr(m.skin, '#e6b89c');
   const hair = colorOr(m.hair, '#3d2b1f');
-  return `<svg width="${size}" height="${Math.round(size * 1.12)}" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><rect x="20" y="34" width="24" height="20" rx="7" fill="${shirt}"/><rect x="21" y="52" width="9" height="15" rx="4" fill="${pants}"/><rect x="34" y="52" width="9" height="15" rx="4" fill="${pants}"/><circle cx="32" cy="22" r="14" fill="${skin}"/><path d="M18 22 C18 7 46 7 46 22 C43 14 21 14 18 22Z" fill="${hair}"/><circle cx="27" cy="22" r="1.8" fill="#222"/><circle cx="37" cy="22" r="1.8" fill="#222"/><path d="M27 27 Q32 31 37 27" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+  const hs = m.hairStyle || 'short';
+  const acc = m.accessory || 'none';
+  const expr = m.expression || 'smile';
+  let backHair = '';
+  let frontHair = `<path d="M18 22 C18 7 46 7 46 22 C43 14 21 14 18 22Z" fill="${hair}"/>`;
+  if (hs === 'spiky') {
+    frontHair = `<path d="M18 22 L16 14 L23 13 L25 6 L31 12 L35 5 L39 12 L46 11 L46 22 C43 14 21 14 18 22Z" fill="${hair}"/>`;
+  } else if (hs === 'parted') {
+    frontHair = `<path d="M17 23 C17 7 47 7 47 23 C45 16 38 14 31 13 C26 16 20 18 17 23Z" fill="${hair}"/><path d="M31 10 L28 16" stroke="${skin}" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>`;
+  } else if (hs === 'long') {
+    backHair = `<path d="M15 20 C14 36 16 42 20 44 L23 22 Z M49 20 C50 36 48 42 44 44 L41 22 Z" fill="${hair}"/>`;
+    frontHair = `<path d="M16 23 C16 6 48 6 48 23 C44 14 20 14 16 23Z" fill="${hair}"/>`;
+  } else if (hs === 'curly') {
+    frontHair = `<circle cx="22" cy="14" r="6" fill="${hair}"/><circle cx="32" cy="10" r="6.5" fill="${hair}"/><circle cx="42" cy="14" r="6" fill="${hair}"/><circle cx="18" cy="20" r="4.5" fill="${hair}"/><circle cx="46" cy="20" r="4.5" fill="${hair}"/>`;
+  } else if (hs === 'buzz') {
+    frontHair = `<path d="M19 19 C20 9 44 9 45 19 C41 13 23 13 19 19Z" fill="${hair}" opacity=".82"/>`;
+  }
+  let eyes = `<circle cx="27" cy="22" r="1.8" fill="#222"/><circle cx="37" cy="22" r="1.8" fill="#222"/>`;
+  let mouth = `<path d="M27 27 Q32 31 37 27" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  if (expr === 'wink') {
+    eyes = `<circle cx="27" cy="22" r="1.8" fill="#222"/><path d="M34.5 22 Q37 20 39.5 22" stroke="#222" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M27 27 Q32 32 38 26.5" stroke="#222" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+  } else if (expr === 'grin') {
+    mouth = `<path d="M26 26.5 Q32 33 38 26.5 Z" fill="#fff" stroke="#222" stroke-width="1.5"/>`;
+  } else if (expr === 'cool') {
+    mouth = `<path d="M28 28 Q32 29.5 36.5 26.8" stroke="#222" stroke-width="1.7" fill="none" stroke-linecap="round"/>`;
+  }
+  let accSvg = '';
+  if (acc === 'glasses') {
+    accSvg = `<rect x="21.5" y="18.5" width="9" height="6.8" rx="2" fill="none" stroke="#222" stroke-width="1.6"/><rect x="33.5" y="18.5" width="9" height="6.8" rx="2" fill="none" stroke="#222" stroke-width="1.6"/><path d="M30.5 21.5 L33.5 21.5" stroke="#222" stroke-width="1.6"/>`;
+  } else if (acc === 'sunglasses') {
+    accSvg = `<rect x="20.5" y="18.5" width="10.5" height="6.8" rx="2.4" fill="#1d2228"/><rect x="33" y="18.5" width="10.5" height="6.8" rx="2.4" fill="#1d2228"/><path d="M31 21 L33 21 M22.5 20 L25 20 M35 20 L37.5 20" stroke="#fff" stroke-width="1.1" opacity=".55" stroke-linecap="round"/>`;
+  } else if (acc === 'cap') {
+    accSvg = `<path d="M16 17 C16 6 48 6 48 17 Z" fill="${shirt}"/><path d="M16 16 H52 Q53 18.5 48 19 H16 Z" fill="${pants}"/>`;
+  }
+  return `<svg width="${size}" height="${Math.round(size * 1.12)}" viewBox="0 0 64 72" aria-hidden="true" focusable="false">${backHair}<rect x="20" y="34" width="24" height="20" rx="7" fill="${shirt}"/><rect x="21" y="52" width="9" height="15" rx="4" fill="${pants}"/><rect x="34" y="52" width="9" height="15" rx="4" fill="${pants}"/><circle cx="32" cy="22" r="14" fill="${skin}"/>${frontHair}${eyes}${accSvg}${mouth}</svg>`;
 }
 
 function maybeRunWeeklyReset(circle) {
@@ -1763,7 +1813,7 @@ function renderHeader() {
   const installButton = deferredInstallPrompt ? `<button class="button button-ghost" data-action="install">⇩ <span>${tr('安装 App', 'Install App')}</span></button>` : '';
   return `
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="The Lounge home"><span class="brand-mark">L</span><span><strong>The Lounge</strong><small>小圈子 · a little place to belong</small></span></a>
+      <a class="brand" href="#home" aria-label="男人们的秘密花园 home"><span class="brand-mark">秘</span><span><strong>男人们的秘密花园</strong><small>小圈子 · a little place to belong</small></span></a>
       <div class="top-actions">
         <label class="circle-picker"><span class="sr-only">${tr('切换圈子', 'Switch circle')}</span><select id="circle-select" aria-label="${tr('切换圈子', 'Switch circle')}">${store.circles.map((c) => `<option value="${esc(c.id)}" ${c.id === circle.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
         <span class="member-count" title="${tr('圈内成员', 'Circle members')}">🔒 ${circle.members.length}/${circle.capacity}</span>
@@ -1780,7 +1830,7 @@ function renderHero() {
   const nextReset = circle.wipeMode === 'manual' ? tr('手动清空', 'Manual reset') : `${tr('本周重置', 'Resets')} ${formatCountdown(circle.nextResetAt - Date.now())}`;
   return `
     <section class="hero-card">
-      <div class="hero-copy"><div class="eyebrow">INVITE ONLY · YOUR OWN LITTLE WORLD</div><h1>${esc(circle.name)}</h1><p>${esc(circle.description || tr('熟人之间的小天地。', 'A little place for your people.'))}</p><div class="hero-meta"><span>🔒 ${tr('封闭圈子', 'Private circle')}</span><span>◷ ${esc(nextReset)}</span><span>✦ ${circle.posts.length} ${tr('条本周动态', 'weekly posts')}</span></div></div>
+      <div class="hero-copy"><div class="eyebrow">你安心的避风港</div><h1>${esc(circle.name)}</h1><p>${esc(circle.description || tr('熟人之间的小天地。', 'A little place for your people.'))}</p><div class="hero-meta"><span>🔒 ${tr('封闭圈子', 'Private circle')}</span><span>◷ ${esc(nextReset)}</span><span>✦ ${circle.posts.length} ${tr('条本周动态', 'weekly posts')}</span></div></div>
       <div class="hero-people" aria-label="Circle members">${sorted.slice(0, 8).map((m) => isDev(m)?devButton(true):`<button class="hero-person ${m.id === circle.currentMemberId ? 'is-me' : ''}" data-action="switch-member" data-id="${esc(m.id)}" title="${esc(m.name)}">${avatar(m, 43)}<span>${esc(m.name.split(' ')[0])}</span></button>`).join('')}${circle.members.length > 8 ? `<span class="more-members">+${circle.members.length - 8}</span>` : ''}</div>
     </section>`;
 }
@@ -2679,7 +2729,7 @@ function renderAll() {
 
 function openDialog(title, body) {
   const dialog = document.getElementById('app-dialog');
-  document.getElementById('dialog-content').innerHTML = `<div class="dialog-head"><div><div class="eyebrow">THE LOUNGE</div><h2 id="dialog-title">${esc(title)}</h2></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button></div>${body}`;
+  document.getElementById('dialog-content').innerHTML = `<div class="dialog-head"><div><div class="eyebrow">男人们的秘密花园</div><h2 id="dialog-title">${esc(title)}</h2></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Close">×</button></div>${body}`;
   dialog.showModal();
 }
 
@@ -2714,7 +2764,24 @@ function openNoticeDialog() {
 function openProfileDialog() {
   const circle = circleNow();
   const me = memberNow(circle);
-  openDialog(tr('我的资料', 'My profile'), `<form data-form="profile" class="dialog-form"><label class="field-label" for="profile-name">${tr('昵称', 'Display name')}</label><input id="profile-name" name="name" maxlength="24" value="${esc(me.name)}" required/><label class="field-label" for="profile-bio">${tr('个人简介', 'Bio')}</label><input id="profile-bio" name="bio" maxlength="70" value="${esc(me.bio)}"/>${interestPicker(circle,me)}<div class="color-grid">${[['shirt', '衣服 / Shirt'], ['pants', '裤子 / Pants'], ['skin', '肤色 / Skin'], ['hair', '发色 / Hair']].map(([key, label]) => `<label>${label}<input type="color" name="${key}" value="${colorOr(me[key], '#4f86c6')}"/></label>`).join('')}</div><div class="dialog-actions"><button type="button" class="button button-soft" data-action="close-dialog">${tr('取消', 'Cancel')}</button><button type="submit" class="button button-primary">${tr('保存资料', 'Save profile')}</button></div></form>`);
+  const hairOpts = [['short', tr('短发', 'Short')], ['spiky', tr('刺猬头', 'Spiky')], ['parted', tr('中分/偏分', 'Parted')], ['long', tr('长发', 'Long')], ['curly', tr('卷发', 'Curly')], ['buzz', tr('寸头', 'Buzz')]];
+  const accOpts = [['none', tr('无', 'None')], ['glasses', tr('眼镜', 'Glasses')], ['sunglasses', tr('墨镜', 'Sunglasses')], ['cap', tr('帽子', 'Cap')]];
+  const exprOpts = [['smile', tr('微笑', 'Smile')], ['cool', tr('酷', 'Cool')], ['grin', tr('大笑', 'Grin')], ['wink', tr('眨眼', 'Wink')]];
+  const optHtml = (list, val) => list.map(([k, lbl]) => `<option value="${k}" ${val === k ? 'selected' : ''}>${lbl}</option>`).join('');
+  openDialog(tr('我的资料', 'My profile'), `<form data-form="profile" class="dialog-form"><div class="avatar-customizer-preview"><div class="avatar-preview-box" id="profile-avatar-preview">${avatar(me, 68)}</div><div class="avatar-preview-meta"><strong>${tr('实时头像预览', 'Live avatar preview')}</strong><small>${tr('自由搭配颜色、发型、配饰和表情。', 'Customize colors, hairstyle, accessory, and expression.')}</small></div></div><label class="field-label" for="profile-name">${tr('昵称', 'Display name')}</label><input id="profile-name" name="name" maxlength="24" value="${esc(me.name)}" required/><label class="field-label" for="profile-bio">${tr('个人简介', 'Bio')}</label><input id="profile-bio" name="bio" maxlength="70" value="${esc(me.bio)}"/><div class="avatar-style-grid"><label>${tr('发型 / Hair', 'Hairstyle')}<select name="hairStyle" data-avatar-field="hairStyle">${optHtml(hairOpts, me.hairStyle || 'short')}</select></label><label>${tr('配饰 / Style', 'Accessory')}<select name="accessory" data-avatar-field="accessory">${optHtml(accOpts, me.accessory || 'none')}</select></label><label>${tr('表情 / Mood', 'Expression')}<select name="expression" data-avatar-field="expression">${optHtml(exprOpts, me.expression || 'smile')}</select></label></div><div class="color-grid">${[['shirt', '衣服 / Shirt'], ['pants', '裤子 / Pants'], ['skin', '肤色 / Skin'], ['hair', '发色 / Hair']].map(([key, label]) => `<label>${label}<input type="color" name="${key}" data-avatar-field="${key}" value="${colorOr(me[key], '#4f86c6')}"/></label>`).join('')}</div>${interestPicker(circle,me)}<div class="dialog-actions"><button type="button" class="button button-soft" data-action="close-dialog">${tr('取消', 'Cancel')}</button><button type="submit" class="button button-primary">${tr('保存资料', 'Save profile')}</button></div></form>`);
+}
+
+function updateAvatarPreview(target) {
+  const form = target.closest?.('form[data-form="profile"]');
+  const box = form?.querySelector('#profile-avatar-preview');
+  if (!form || !box) return;
+  const data = new FormData(form);
+  box.innerHTML = avatar({
+    shirt: data.get('shirt'), pants: data.get('pants'),
+    skin: data.get('skin'), hair: data.get('hair'),
+    hairStyle: data.get('hairStyle'), accessory: data.get('accessory'),
+    expression: data.get('expression')
+  }, 68);
 }
 
 function confirmResetDialog() {
@@ -2859,11 +2926,15 @@ function handleSubmit(event) {
     if(!canPlanAs(circle,me.id)||!storeInterests(data,me))return;
     me.name = name; me.bio = clampText(data.get('bio'), 70);
     for (const key of ['shirt', 'pants', 'skin', 'hair']) me[key] = colorOr(data.get(key), me[key]);
+    me.hairStyle = ['short','spiky','parted','long','curly','buzz'].includes(data.get('hairStyle')) ? data.get('hairStyle') : 'short';
+    me.accessory = ['none','glasses','sunglasses','cap'].includes(data.get('accessory')) ? data.get('accessory') : 'none';
+    me.expression = ['smile','cool','grin','wink'].includes(data.get('expression')) ? data.get('expression') : 'smile';
     closeDialog(); renderAll(); toast(tr('个人资料已更新。', 'Profile updated.'));
   }
 }
 
 function handleChange(event) {
+  if(event.target.dataset?.avatarField){updateAvatarPreview(event.target);return;}
   if(event.target.id==='event-hobby'){changeActivity(event.target);return;}
   if(event.target.id==='event-date')event.target.form?.querySelector('.matched-note')?.remove();
   if (event.target.id === 'circle-select') {
@@ -2890,6 +2961,7 @@ function handleChange(event) {
 }
 
 function handleInput(event) {
+  if(event.target.dataset?.avatarField){updateAvatarPreview(event.target);return;}
   if(feedDraftInput(event.target))return;
   if (event.target.id === 'feed-search') {
     const cursor = event.target.selectionStart;
