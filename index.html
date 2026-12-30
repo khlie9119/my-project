@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#060b16">
 <meta name="description" content="A quiet, private place for your little circle.">
 <title>男人们的秘密花园 · 小圈子</title>
 <style>
@@ -1093,6 +1093,303 @@ thead .good-col{border-radius:13px 13px 0 0}
 .avatar-style-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#485647}
 .avatar-style-grid select{padding:8px 8px;border-radius:10px;border:1px solid var(--line,#d8cfbc);background:#fff;font:inherit;font-size:13px;color:inherit}
 @media(max-width:480px){.avatar-style-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* === CYBER-LOUNGE TECH NEON-GLASS THEME === */
+:root {
+  color-scheme: dark;
+  --bg: #060b16;
+  --paper: rgba(15, 23, 42, 0.78);
+  --paper-2: rgba(24, 34, 58, 0.82);
+  --sand: rgba(34, 211, 238, 0.12);
+  --sand-deep: rgba(139, 92, 246, 0.25);
+  --ink: #eef4ff;
+  --muted: #93a6c7;
+  --accent: #22d3ee;
+  --accent-2: #8b5cf6;
+  --accent-pink: #f43f5e;
+  --accent-green: #34d399;
+  --line: rgba(125, 211, 252, 0.18);
+  --danger: #fb7185;
+  --shadow: 0 20px 60px rgba(0, 0, 0, .48), 0 0 0 1px rgba(34, 211, 238, .08);
+}
+html { background: #060b16; }
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 65% 45% at 10% 0%, rgba(34, 211, 238, .18), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 92% 8%, rgba(139, 92, 246, .22), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(244, 63, 94, .12), transparent 65%),
+    linear-gradient(rgba(34, 211, 238, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, .04) 1px, transparent 1px),
+    #060b16;
+  background-size: auto, auto, auto, 42px 42px, 42px 42px, auto;
+}
+.topbar {
+  background: rgba(8, 13, 27, 0.78) !important;
+  border-bottom: 1px solid rgba(34, 211, 238, .22) !important;
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 8px 32px rgba(0,0,0,.35);
+}
+.brand-mark {
+  background: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 58%, #f43f5e 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 0 22px rgba(34, 211, 238, .45), inset 0 -2px rgba(0,0,0,.22) !important;
+}
+.brand strong {
+  background: linear-gradient(90deg, #e0f2fe, #67e8f9 55%, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.brand small { color: #7dd3fc !important; opacity: .82; }
+.member-count {
+  background: rgba(34, 211, 238, .12) !important;
+  border-color: rgba(34, 211, 238, .35) !important;
+  color: #67e8f9 !important;
+}
+.button-primary {
+  background: linear-gradient(135deg, #06b6d4, #7c3aed) !important;
+  color: #fff !important;
+  border-color: rgba(165, 243, 252, .35) !important;
+  box-shadow: 0 8px 22px rgba(34, 211, 238, .26) !important;
+}
+.button-primary:hover {
+  background: linear-gradient(135deg, #22d3ee, #8b5cf6) !important;
+  box-shadow: 0 10px 26px rgba(139, 92, 246, .38) !important;
+}
+.button-ghost, .button-soft, .tab-secondary {
+  background: rgba(20, 30, 54, 0.78) !important;
+  color: #cbd5f5 !important;
+  border-color: rgba(125, 211, 252, .22) !important;
+}
+.button-ghost:hover, .button-soft:hover, .tab-secondary:hover {
+  background: rgba(34, 211, 238, .16) !important;
+  color: #67e8f9 !important;
+  border-color: rgba(34, 211, 238, .48) !important;
+}
+.avatar-button {
+  background: linear-gradient(135deg, rgba(34,211,238,.25), rgba(139,92,246,.28)) !important;
+  border: 1.5px solid rgba(34, 211, 238, .55) !important;
+  border-radius: 50% !important;
+  box-shadow: 0 0 16px rgba(34, 211, 238, .25);
+}
+/* Creative Hero Command Banner */
+.hero-card {
+  background:
+    linear-gradient(125deg, rgba(8, 22, 46, .95) 0%, rgba(28, 16, 62, .94) 55%, rgba(56, 12, 42, .92) 100%) !important;
+  border: 1px solid rgba(56, 189, 248, .38) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255,255,255,.12), 0 0 40px rgba(139, 92, 246, .16) !important;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, transparent 30%, rgba(34, 211, 238, .08) 50%, transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+.hero-card::after {
+  border-color: rgba(34, 211, 238, .28) !important;
+  box-shadow: 0 0 0 28px rgba(139, 92, 246, .08), 0 0 0 58px rgba(244, 63, 94, .05) !important;
+}
+.hero-copy .eyebrow {
+  color: #67e8f9 !important;
+  letter-spacing: .24em;
+  text-shadow: 0 0 12px rgba(34, 211, 238, .45);
+}
+.hero-copy h1 {
+  background: linear-gradient(95deg, #ffffff 0%, #a5f3fc 48%, #f0abfc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: none;
+}
+.hero-copy p { color: #cbd5e1 !important; }
+.hero-meta span {
+  background: rgba(15, 23, 42, .62) !important;
+  border-color: rgba(34, 211, 238, .32) !important;
+  color: #bae6fd !important;
+  backdrop-filter: blur(8px);
+}
+.hero-person {
+  color: #e2e8f0 !important;
+  background: rgba(15, 23, 42, .45) !important;
+  border: 1px solid rgba(148, 163, 184, .18) !important;
+  border-radius: 16px !important;
+  padding: 6px 6px 5px !important;
+  backdrop-filter: blur(8px);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.hero-person:hover, .hero-person.is-me {
+  background: linear-gradient(160deg, rgba(34,211,238,.22), rgba(139,92,246,.22)) !important;
+  border-color: rgba(34, 211, 238, .72) !important;
+  box-shadow: 0 0 18px rgba(34, 211, 238, .28);
+  transform: translateY(-2px);
+}
+.more-members { background: rgba(139, 92, 246, .35) !important; color: #fff !important; }
+/* Floating Neon Dock Tabs */
+.tabs {
+  background: rgba(13, 20, 38, .72);
+  border: 1px solid rgba(56, 189, 248, .2) !important;
+  border-radius: 20px;
+  padding: 8px 10px !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+  flex-wrap: wrap;
+}
+.tab { color: #94a3b8 !important; transition: all .18s ease; }
+.tab:hover { background: rgba(56, 189, 248, .12) !important; color: #e0f2fe !important; }
+.tab.active {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 20px rgba(34, 211, 238, .28);
+}
+/* Glass Panels & Creative Signal Feed Cards */
+.panel, .post-card, .plan-card, .outing-card, .feed-invitation, .archive-card, .notice-card {
+  background: rgba(14, 22, 42, 0.78) !important;
+  border: 1px solid rgba(125, 211, 252, .18) !important;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .32) !important;
+  color: var(--ink) !important;
+}
+.post-card {
+  border-left: 3.5px solid #22d3ee !important;
+  border-radius: 20px !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.post-card:nth-of-type(3n+2) { border-left-color: #a78bfa !important; }
+.post-card:nth-of-type(3n) { border-left-color: #fb7185 !important; }
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, .42) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .42), 0 0 22px rgba(34, 211, 238, .1) !important;
+}
+.post-content, .post-byline strong, .dialog-copy, .notice-body, .outing-meta { color: #e2e8f0 !important; }
+.post-actions { border-top-color: rgba(148, 163, 184, .18) !important; }
+.category-tag {
+  background: rgba(139, 92, 246, .2) !important;
+  border: 1px solid rgba(167, 139, 250, .38);
+  color: #ddd6fe !important;
+}
+.reaction {
+  background: rgba(30, 41, 69, .75) !important;
+  border-color: rgba(148, 163, 184, .22) !important;
+  color: #cbd5e1 !important;
+}
+.reaction:hover, .reaction.selected {
+  background: rgba(34, 211, 238, .18) !important;
+  border-color: #22d3ee !important;
+  color: #67e8f9 !important;
+}
+.count-pill {
+  background: rgba(34, 211, 238, .16) !important;
+  color: #67e8f9 !important;
+}
+.mini-avatar, .post-avatar, .member-avatar {
+  background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(139,92,246,.22)) !important;
+  border: 1.5px solid rgba(125, 211, 252, .35) !important;
+  border-radius: 50% !important;
+}
+.avatar-photo {
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+/* Member Crew Online Glow */
+.member-item {
+  background: rgba(18, 28, 52, .72) !important;
+  border: 1px solid rgba(125, 211, 252, .14) !important;
+  border-radius: 16px !important;
+  color: #e2e8f0 !important;
+}
+.member-item:hover, .member-item.is-me {
+  border-color: rgba(34, 211, 238, .48) !important;
+  background: rgba(34, 211, 238, .1) !important;
+}
+/* Inputs, Selects, Dialogs in dark mode */
+textarea, input:not([type="checkbox"]):not([type="color"]):not([type="file"]), select, .copy-field input {
+  background: rgba(9, 14, 28, .88) !important;
+  border-color: rgba(125, 211, 252, .25) !important;
+  color: #eef4ff !important;
+}
+textarea::placeholder, input::placeholder { color: #64748b !important; }
+.app-dialog, dialog {
+  background: #0c1426 !important;
+  color: #eef4ff !important;
+  border: 1px solid rgba(56, 189, 248, .35) !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .72), 0 0 40px rgba(139, 92, 246, .18) !important;
+}
+.app-dialog::backdrop { background: rgba(2, 6, 16, .76) !important; backdrop-filter: blur(8px); }
+.avatar-customizer-preview {
+  background: rgba(18, 28, 52, .85) !important;
+  border-color: rgba(56, 189, 248, .3) !important;
+}
+.avatar-preview-box {
+  background: radial-gradient(circle at 30% 25%, rgba(34,211,238,.25), rgba(139,92,246,.22) 60%, rgba(15,23,42,.95)) !important;
+  border: 2px solid rgba(34, 211, 238, .55) !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(34, 211, 238, .28);
+}
+.avatar-preview-meta small { color: #93a6c7 !important; }
+.avatar-style-grid label { color: #bae6fd !important; }
+.avatar-upload-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.avatar-upload-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  cursor: pointer; border: 1px solid rgba(34, 211, 238, .48);
+  background: rgba(34, 211, 238, .14); color: #67e8f9;
+}
+.avatar-upload-btn:hover { background: rgba(34, 211, 238, .26); }
+.avatar-remove-btn {
+  padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  border: 1px solid rgba(251, 113, 133, .45); background: rgba(244, 63, 94, .14); color: #fda4af;
+}
+.avatar-remove-btn:hover { background: rgba(244, 63, 94, .26); }
+/* Planner & Misc Dark Fixes */
+.start-something, .week-card, .planner-panel, .day-cell, .nb-pick, .hobby-choice>span, .composer-panel {
+  background: rgba(15, 24, 46, .8) !important;
+  border-color: rgba(125, 211, 252, .2) !important;
+  color: #e2e8f0 !important;
+}
+.nb-pick[aria-pressed="true"] {
+  background: linear-gradient(135deg, #06b6d4, #8b5cf6) !important;
+  color: #fff !important; border-color: transparent !important;
+}
+.nb-switch { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.text-button, .small-link { color: #67e8f9 !important; }
+.icon-button { background: rgba(24, 34, 58, .85) !important; border-color: rgba(125, 211, 252, .25) !important; color: #e2e8f0 !important; }
+.toast { background: linear-gradient(135deg, #0ea5e9, #7c3aed) !important; color: #fff !important; box-shadow: 0 12px 32px rgba(34,211,238,.35) !important; }
+.reply-item { background: rgba(10, 16, 32, .65) !important; border-color: rgba(125,211,252,.15) !important; color: #dbeafe !important; }
+.notice-item, .archive-item, .activity-row, .match-row, .feed-card-note { color: #e2e8f0 !important; }
+.member-bio, .feed-hint, .section-sub, .field-label, .fine-print { color: #93a6c7 !important; }
+.dev-view-card, .dev-card, .hero-dev { border-color: rgba(34, 211, 238, .48) !important; }
+/* Extra Walker Props Visibility */
+.nb-badminton,.nb-food,.nb-sleep { display: none; }
+[data-scene="badminton"] .nb-badminton,
+[data-scene="food"] .nb-food,
+[data-scene="sleep"] .nb-sleep { display: inline; }
+.nb-view[data-scene="badminton"] {
+  --nb-far:#1e3a5f;--nb-near:#164e63;--nb-meadow:#0f766e;--nb-ground:#1e293b;--nb-leaves:#14b8a6;
+  background: linear-gradient(#0f172a, #1e3a8a 58%, #0e7490);
+}
+.nb-view[data-scene="food"] {
+  --nb-far:#4c1d45;--nb-near:#6b214f;--nb-meadow:#78350f;--nb-ground:#451a03;--nb-leaves:#f59e0b;
+  background: linear-gradient(#1f102e, #6d2849 58%, #b45309);
+}
+.nb-view[data-scene="sleep"] {
+  --nb-far:#1e1b4b;--nb-near:#312e81;--nb-meadow:#1e293b;--nb-ground:#0f172a;--nb-leaves:#4338ca;
+  background: linear-gradient(#020617, #1e1b4b 55%, #3b0764);
+}
+.nb-view[data-scene="sleep"] .nb-night { display: inline !important; }
+.nb-view[data-scene="sleep"] .nb-daylight { display: none !important; }
+/* Periodic Wink Sparkle & Seductive Sway on Walker */
+#lounge-walker { filter: drop-shadow(0 6px 14px rgba(244, 63, 94, .28)); }
+#lounge-walker .nw-glint { animation: lw-sparkle 2.4s ease-in-out infinite; transform-origin: 110px 53px; }
+@keyframes lw-sparkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.18) rotate(16deg); } }
 </style></head><body><div id="app"></div>
 <button id="lounge-walker" type="button" hidden aria-label="Pause Lounge Lady"><svg xmlns="http://www.w3.org/2000/svg" width="124" height="144" viewBox="0 0 124 144" fill="none" stroke-linejoin="round" stroke-linecap="round" focusable="false" aria-hidden="true">
  <defs>
@@ -1294,11 +1591,11 @@ thead .good-col{border-radius:13px 13px 0 0}
   <use href="#nw-king" transform="translate(145 128) scale(.95)" fill="url(#nw-china)" stroke="#36253e" stroke-width="2.5"/>
  </g>
  <g class="nb-arms">
-  <path class="nb-edge2" stroke-width="18"/>
-        <path class="nb-arm2" stroke-width="13" stroke="#e6dfff"/>
-        <g class="nb-cuff2"><rect x="-3" y="-8" width="6" height="16" rx="2" fill="#80e5f5" stroke-width="2"/></g><path class="nb-edge1" stroke-width="18"/>
-        <path class="nb-arm1" stroke-width="13" stroke="url(#nw-sash)"/>
-        <g class="nb-cuff1"><rect x="-3" y="-8" width="6" height="16" rx="2" fill="#80e5f5" stroke-width="2"/></g>
+  <path class="nb-edge2" stroke-width="17"/>
+        <path class="nb-arm2" stroke-width="12" stroke="#f3d2c1"/>
+        <g class="nb-cuff2"><rect x="-3" y="-7.5" width="6" height="15" rx="2.5" fill="#f6c768" stroke="#6b4510" stroke-width="1.6"/></g><path class="nb-edge1" stroke-width="17"/>
+        <path class="nb-arm1" stroke-width="12" stroke="#fbe0d0"/>
+        <g class="nb-cuff1"><rect x="-3" y="-7.5" width="6" height="15" rx="2.5" fill="#f6c768" stroke="#6b4510" stroke-width="1.6"/></g>
  </g>
  <g class="nb-fishing">
   <path class="nb-line" stroke="#48405f" stroke-width="1.75"/>
@@ -1366,6 +1663,53 @@ thead .good-col{border-radius:13px 13px 0 0}
           <path d="M-6-6Q-1-11 3-7Q11-7 9 1Q9 8-6 6Z" fill="#423757"/>
           <path d="M-1-7L2-6" stroke="#978eb5" stroke-width="1.6"/>
         </g>
+ <g class="nb-badminton">
+  <g class="nb-racket">
+   <path d="M0 0L0 -42" stroke="#22d3ee" stroke-width="3.6"/>
+   <ellipse cx="0" cy="-64" rx="14" ry="20" fill="rgba(34,211,238,.12)" stroke="#e2e8f0" stroke-width="2.6"/>
+   <path d="M-11 -64H11M-9 -74H9M-9 -54H9M-5 -82V-46M5 -82V-46M0 -84V-44" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+  </g>
+  <g class="nb-birdie">
+   <circle cx="0" cy="6" r="5" fill="#fffdf5" stroke="#1e293b" stroke-width="1.8"/>
+   <path d="M-4 3L-11 -11H11L4 3Z" fill="rgba(248,250,252,.92)" stroke="#22d3ee" stroke-width="1.5"/>
+   <path d="M-6 -10L-3 2M0 -11V2M6 -10L3 2" stroke="#64748b" stroke-width="1"/>
+  </g>
+ </g>
+ <g class="nb-food">
+  <g class="nb-bowl">
+   <path d="M-24 0Q-22 23 0 23Q22 23 24 0Z" fill="#e11d48" stroke="#4c0519" stroke-width="2.4"/>
+   <path d="M-19 10H19" stroke="#fbbf24" stroke-width="2.2"/>
+   <ellipse cx="0" cy="0" rx="24" ry="6.5" fill="#fef3c7" stroke="#4c0519" stroke-width="2"/>
+   <ellipse cx="0" cy="0" rx="19" ry="4" fill="#d97706" stroke="none"/>
+   <path d="M-12 -1Q-5 -4 2 0Q9 -3 13 0" stroke="#fde68a" stroke-width="2.4" fill="none"/>
+   <circle cx="10" cy="-2" r="4.5" fill="#fff" stroke="#f59e0b" stroke-width="1"/>
+   <circle cx="10" cy="-2" r="2.2" fill="#f59e0b" stroke="none"/>
+   <path d="M-10 -2L-4 -3L-6 2Z" fill="#34d399" stroke="none"/>
+  </g>
+  <g class="nb-noodle">
+   <path d="M-4 0Q-6 12 -3 22M2 0Q4 12 1 22M7 1Q8 11 6 19" stroke="#fde68a" stroke-width="2.6" fill="none"/>
+   <path d="M-16 -2L16 -6M-15 3L17 0" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g stroke="#fff7ed" stroke-width="2.6" opacity=".8">
+   <path class="nb-fsteam1" d="M0 0C-7 -9 7 -11 0 -20"/>
+   <path class="nb-fsteam2" d="M0 0C-5 -8 6 -10 1 -17"/>
+  </g>
+  <g class="nb-yum">
+   <path d="M0-5C7-19 22-2 0 12C-24-4-6-18 0-5Z" fill="#fb7185" stroke="#881337" stroke-width="1.8"/>
+  </g>
+ </g>
+ <g class="nb-sleep">
+  <g class="nb-pillow">
+   <rect x="-28" y="-10" width="56" height="24" rx="12" fill="#c4b5fd" stroke="#312e81" stroke-width="2.4"/>
+   <path d="M-18 -2Q0 5 18 -2" stroke="#ede9fe" stroke-width="2" fill="none"/>
+  </g>
+  <g class="nb-moon">
+   <path d="M0-14A14 14 0 1 0 14 10A11 11 0 1 1 0-14Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1.8"/>
+  </g>
+  <text class="nb-z1" x="0" y="0" fill="#a5f3fc" stroke="#1e1b4b" stroke-width="2" paint-order="stroke" font-size="17" font-weight="900" font-family="DM Sans,sans-serif">Z</text>
+  <text class="nb-z2" x="0" y="0" fill="#e9d5ff" stroke="#1e1b4b" stroke-width="2" paint-order="stroke" font-size="13" font-weight="900" font-family="DM Sans,sans-serif">z</text>
+  <text class="nb-z3" x="0" y="0" fill="#fbcfe8" stroke="#1e1b4b" stroke-width="1.6" paint-order="stroke" font-size="10" font-weight="900" font-family="DM Sans,sans-serif">z</text>
+ </g>
  <g class="nb-spark1"><use href="#nw-twinkle"/></g>
  <g class="nb-spark2"><use href="#nw-twinkle"/></g>
  <g class="nb-spark3"><use href="#nw-twinkle"/></g>
@@ -1640,6 +1984,7 @@ function cleanMember(member) {
     hairStyle: hairStyles.includes(member.hairStyle) ? member.hairStyle : 'short',
     accessory: accessories.includes(member.accessory) ? member.accessory : 'none',
     expression: expressions.includes(member.expression) ? member.expression : 'smile',
+    photo: (typeof member.photo === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/.test(member.photo) && member.photo.length < 220000) ? member.photo : '',
     joinedAt: Number.isFinite(Number(member.joinedAt)) ? Number(member.joinedAt) : Date.now()
   };
 }
@@ -1752,7 +2097,7 @@ function toast(message) {
 }
 
 function avatar(member, size = 48) {
-  if (isDev(member)) return `<img src="/nayuta.png" class="nayuta" width="${size}" height="${size}" alt="Nayuta" draggable="false"/>`;
+  if (isDev(member)) return `<svg class="nayuta" width="${size}" height="${size}" viewBox="0 0 64 64" aria-label="Lady"><defs><linearGradient id="devg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ec4899"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#devg)"/><circle cx="32" cy="32" r="26" fill="#0f172a"/><path d="M18 32C18 18 46 18 46 32C48 40 44 48 41 51H23C20 48 16 40 18 32Z" fill="#4e1a2b"/><circle cx="32" cy="28" r="11" fill="#fbe0d0"/><path d="M21 25C23 14 41 14 43 25C38 19 26 19 21 25Z" fill="#2f101d"/><path d="M24 28Q27 26 29.5 28" stroke="#1b0e18" stroke-width="1.8" stroke-linecap="round"/><circle cx="36.5" cy="28" r="1.8" fill="#1b0e18"/><path d="M29 33Q32 36 35.5 33" fill="#e11d48"/><path d="M22 42Q32 39 42 42L44 54H20Z" fill="#be123c"/><circle cx="48" cy="18" r="4" fill="#fef08a"/></svg>`;
   const m = member || {};
   const shirt = colorOr(m.shirt, '#4f86c6');
   const pants = colorOr(m.pants, '#2c4c6b');
@@ -1761,6 +2106,9 @@ function avatar(member, size = 48) {
   const hs = m.hairStyle || 'short';
   const acc = m.accessory || 'none';
   const expr = m.expression || 'smile';
+  if (typeof m.photo === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/.test(m.photo)) {
+    return `<img class="avatar-photo" src="${m.photo}" width="${size}" height="${size}" alt="${esc(m.name || 'avatar')}" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;"/>`;
+  }
   let backHair = '';
   let frontHair = `<path d="M18 22 C18 7 46 7 46 22 C43 14 21 14 18 22Z" fill="${hair}"/>`;
   if (hs === 'spiky') {
@@ -2768,7 +3116,7 @@ function openProfileDialog() {
   const accOpts = [['none', tr('无', 'None')], ['glasses', tr('眼镜', 'Glasses')], ['sunglasses', tr('墨镜', 'Sunglasses')], ['cap', tr('帽子', 'Cap')]];
   const exprOpts = [['smile', tr('微笑', 'Smile')], ['cool', tr('酷', 'Cool')], ['grin', tr('大笑', 'Grin')], ['wink', tr('眨眼', 'Wink')]];
   const optHtml = (list, val) => list.map(([k, lbl]) => `<option value="${k}" ${val === k ? 'selected' : ''}>${lbl}</option>`).join('');
-  openDialog(tr('我的资料', 'My profile'), `<form data-form="profile" class="dialog-form"><div class="avatar-customizer-preview"><div class="avatar-preview-box" id="profile-avatar-preview">${avatar(me, 68)}</div><div class="avatar-preview-meta"><strong>${tr('实时头像预览', 'Live avatar preview')}</strong><small>${tr('自由搭配颜色、发型、配饰和表情。', 'Customize colors, hairstyle, accessory, and expression.')}</small></div></div><label class="field-label" for="profile-name">${tr('昵称', 'Display name')}</label><input id="profile-name" name="name" maxlength="24" value="${esc(me.name)}" required/><label class="field-label" for="profile-bio">${tr('个人简介', 'Bio')}</label><input id="profile-bio" name="bio" maxlength="70" value="${esc(me.bio)}"/><div class="avatar-style-grid"><label>${tr('发型 / Hair', 'Hairstyle')}<select name="hairStyle" data-avatar-field="hairStyle">${optHtml(hairOpts, me.hairStyle || 'short')}</select></label><label>${tr('配饰 / Style', 'Accessory')}<select name="accessory" data-avatar-field="accessory">${optHtml(accOpts, me.accessory || 'none')}</select></label><label>${tr('表情 / Mood', 'Expression')}<select name="expression" data-avatar-field="expression">${optHtml(exprOpts, me.expression || 'smile')}</select></label></div><div class="color-grid">${[['shirt', '衣服 / Shirt'], ['pants', '裤子 / Pants'], ['skin', '肤色 / Skin'], ['hair', '发色 / Hair']].map(([key, label]) => `<label>${label}<input type="color" name="${key}" data-avatar-field="${key}" value="${colorOr(me[key], '#4f86c6')}"/></label>`).join('')}</div>${interestPicker(circle,me)}<div class="dialog-actions"><button type="button" class="button button-soft" data-action="close-dialog">${tr('取消', 'Cancel')}</button><button type="submit" class="button button-primary">${tr('保存资料', 'Save profile')}</button></div></form>`);
+  openDialog(tr('我的资料', 'My profile'), `<form data-form="profile" class="dialog-form"><div class="avatar-customizer-preview"><div class="avatar-preview-box" id="profile-avatar-preview">${avatar(me, 68)}</div><div class="avatar-preview-meta"><strong>${tr('实时头像预览', 'Live avatar preview')}</strong><small>${tr('上传照片自动裁剪成圆形头像，或自由搭配卡通造型。', 'Upload a photo (auto-cropped square) or customize your cartoon avatar.')}</small><div class="avatar-upload-row"><label class="avatar-upload-btn" for="profile-photo-input">📷 ${tr('上传照片头像', 'Upload photo')}</label><input id="profile-photo-input" type="file" accept="image/*" hidden/><input type="hidden" name="photo" id="profile-photo-data" value="${esc(me.photo || '')}"/><button type="button" class="avatar-remove-btn" data-action="remove-avatar-photo" ${me.photo ? '' : 'hidden'}>${tr('恢复卡通', 'Use cartoon')}</button></div></div></div><label class="field-label" for="profile-name">${tr('昵称', 'Display name')}</label><input id="profile-name" name="name" maxlength="24" value="${esc(me.name)}" required/><label class="field-label" for="profile-bio">${tr('个人简介', 'Bio')}</label><input id="profile-bio" name="bio" maxlength="70" value="${esc(me.bio)}"/><div class="avatar-style-grid"><label>${tr('发型 / Hair', 'Hairstyle')}<select name="hairStyle" data-avatar-field="hairStyle">${optHtml(hairOpts, me.hairStyle || 'short')}</select></label><label>${tr('配饰 / Style', 'Accessory')}<select name="accessory" data-avatar-field="accessory">${optHtml(accOpts, me.accessory || 'none')}</select></label><label>${tr('表情 / Mood', 'Expression')}<select name="expression" data-avatar-field="expression">${optHtml(exprOpts, me.expression || 'smile')}</select></label></div><div class="color-grid">${[['shirt', '衣服 / Shirt'], ['pants', '裤子 / Pants'], ['skin', '肤色 / Skin'], ['hair', '发色 / Hair']].map(([key, label]) => `<label>${label}<input type="color" name="${key}" data-avatar-field="${key}" value="${colorOr(me[key], '#4f86c6')}"/></label>`).join('')}</div>${interestPicker(circle,me)}<div class="dialog-actions"><button type="button" class="button button-soft" data-action="close-dialog">${tr('取消', 'Cancel')}</button><button type="submit" class="button button-primary">${tr('保存资料', 'Save profile')}</button></div></form>`);
 }
 
 function updateAvatarPreview(target) {
@@ -2776,12 +3124,43 @@ function updateAvatarPreview(target) {
   const box = form?.querySelector('#profile-avatar-preview');
   if (!form || !box) return;
   const data = new FormData(form);
+  const photo = form.querySelector('#profile-photo-data')?.value || '';
+  const rmBtn = form.querySelector('[data-action="remove-avatar-photo"]');
+  if (rmBtn) rmBtn.hidden = !photo;
   box.innerHTML = avatar({
+    photo,
     shirt: data.get('shirt'), pants: data.get('pants'),
     skin: data.get('skin'), hair: data.get('hair'),
     hairStyle: data.get('hairStyle'), accessory: data.get('accessory'),
     expression: data.get('expression')
   }, 68);
+}
+
+function cropAvatarPhoto(file, input) {
+  if (!file || !file.type.startsWith('image/')) return toast(tr('请选择图片文件。', 'Please choose an image file.'));
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size; canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const side = Math.min(img.width, img.height);
+      const sx = (img.width - side) / 2;
+      const sy = (img.height - side) / 2;
+      ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+      let dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+      if (dataUrl.length > 210000) dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+      const hidden = document.getElementById('profile-photo-data');
+      if (hidden) hidden.value = dataUrl;
+      updateAvatarPreview(input);
+      toast(tr('头像已自动裁剪，记得点击保存！', 'Avatar auto-cropped! Click Save profile.'));
+    };
+    img.onerror = () => toast(tr('无法读取这张图片。', 'Could not read that image.'));
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function confirmResetDialog() {
@@ -2857,6 +3236,7 @@ function handleClick(event) {
   }
   else if (action === 'reset-feed-filter') {searchQuery='';activeFeedFilter='all';renderAll();}
   else if (handlePlanClick(button, circle)) return;
+  else if (action === 'remove-avatar-photo') { const h = document.getElementById('profile-photo-data'); if (h) { h.value = ''; updateAvatarPreview(h); } }
   else if (action === 'close-dialog') closeDialog();
   else if (action === 'copy-invite') {
     const input = document.getElementById('invite-code');
@@ -2929,11 +3309,14 @@ function handleSubmit(event) {
     me.hairStyle = ['short','spiky','parted','long','curly','buzz'].includes(data.get('hairStyle')) ? data.get('hairStyle') : 'short';
     me.accessory = ['none','glasses','sunglasses','cap'].includes(data.get('accessory')) ? data.get('accessory') : 'none';
     me.expression = ['smile','cool','grin','wink'].includes(data.get('expression')) ? data.get('expression') : 'smile';
+    const rawPhoto = String(data.get('photo') || '');
+    me.photo = (/^data:image\/(jpeg|jpg|png|webp);base64,/.test(rawPhoto) && rawPhoto.length < 220000) ? rawPhoto : '';
     closeDialog(); renderAll(); toast(tr('个人资料已更新。', 'Profile updated.'));
   }
 }
 
 function handleChange(event) {
+  if(event.target.id==='profile-photo-input'&&event.target.files?.[0]){cropAvatarPhoto(event.target.files[0],event.target);event.target.value='';return;}
   if(event.target.dataset?.avatarField){updateAvatarPreview(event.target);return;}
   if(event.target.id==='event-hobby'){changeActivity(event.target);return;}
   if(event.target.id==='event-date')event.target.form?.querySelector('.matched-note')?.remove();
@@ -3052,8 +3435,8 @@ function boot() {
 
 // A scene uses the walker's local coordinates. Everything, including the fishing
 // line and the hands, runs off one clock so slowing a tab never separates them.
-const breakLengths={fish:6.3,tea:5.9,chess:5.8};
-const breakWidths={fish:234,tea:204,chess:234};
+const breakLengths={fish:6.3,badminton:5.8,food:5.6,sleep:6.2,tea:5.9,chess:5.8};
+const breakWidths={fish:234,badminton:234,food:210,sleep:210,tea:204,chess:234};
 function drawNayuta(kind,t,draw) {
   const {sin,cos,PI}=Math,deg=180/PI,rad=PI/180;
   const f=v=>Math.round(v*100)/100;
@@ -3132,6 +3515,53 @@ function drawNayuta(kind,t,draw) {
     if(t>3.25&&t<3.66)eyes='rest';
     if(t>3.94){mouth='grin';if(t<5.04)eyes='laugh';}
     spark(1,136,61,3.86,.87);spark(2,211,60,4.01);spark(3,140,88,4.2,.68);
+  } else if(kind==='badminton') {
+    const swing=pulse(.55,.85,.88,1.2)+pulse(2.25,2.55,2.58,2.92)+pulse(4.05,4.35,4.38,4.72);
+    const hit1=(t>=.7&&t<2.4)?(t-.7)/1.7:-1;
+    const hit2=(t>=2.4&&t<4.2)?(t-2.4)/1.8:-1;
+    const hit3=(t>=4.2&&t<5.8)?(t-4.2)/1.6:-1;
+    const u=hit3>=0?hit3:hit2>=0?hit2:hit1>=0?hit1:0;
+    const rx=94+8*swing,ry=96-10*swing+2*sin(t*4);
+    place('racket',rx,ry,-28+72*swing);
+    reach(2,rx-4,ry+8,10);
+    reach(1,44+8*sin(t*3),100-5*swing,-12);
+    const bx=u>0?mix(106,196,Math.sin(Math.PI*u)):148+sin(t*3)*4;
+    const by=u>0?48-44*Math.sin(Math.PI*u)+18*u:36+sin(t*3)*6;
+    place('birdie',bx,by,u*360-35,1,1);
+    tilt=4-10*swing+2*sin(t*3);nod=-3*swing;lookX=2;lookY=-2*swing;
+    eyes=swing>.55?'wink':t>4.8?'laugh':'open';
+    mouth=swing>.4?'grin':'smug';
+    spark(1,116,44,.78,.85);spark(2,148,26,2.45,.95);spark(3,128,48,4.28,.8);
+  } else if(kind==='food') {
+    const scoop=pulse(.5,1.2,2.1,2.7)+pulse(3.0,3.6,4.2,4.8);
+    const x=72+4*sin(t*2),y=102-8*scoop;
+    place('bowl',x,y,-2*scoop);
+    place('noodle',x+6+6*scoop,y-14-18*scoop,-14+8*scoop,1);
+    reach(1,x-20,y+8,-12);
+    reach(2,x+18+5*scoop,y-8-14*scoop,8);
+    for(let i=1;i<=2;i++){
+      const u=(t*.68+i*.48)%1;
+      place('fsteam'+i,x+(i===1?-11:9)+sin(6*u)*3,y-8-16*u,8*sin(5*u),.75+.3*u,sin(PI*u));
+    }
+    const happy=turn(2.8,3.6);
+    place('yum',124+3*happy,52-20*happy+2*sin(t*3),10,happy*(.88+.12*cos(t*7)),happy);
+    spark(1,118,58,1.5,.6);spark(2,126,48,3.9,.78);show('spark3',0);
+    tilt=2-6*scoop+2*sin(t*2);nod=2*scoop;lookX=1;lookY=1-2*scoop;
+    eyes=(t>1.4&&t<2.2)||(t>3.6&&t<4.5)?'laugh':t>4.8?'wink':'open';
+    mouth=scoop>.55?'ooh':'smile';
+  } else if(kind==='sleep') {
+    const breath=sin(t*2.1);
+    place('pillow',74,104+1.5*breath,-4,1.02);
+    place('moon',132,32+2*sin(t*1.3),sin(t*1.1)*6,1);
+    reach(1,50,104+1.5*breath,12);
+    reach(2,88,104+1.5*breath,-10);
+    for(let i=1;i<=3;i++){
+      const u=(t*.45+i*.33)%1;
+      place('z'+i,108+18*u+sin(u*6)*4,66-42*u,sin(u*5)*10,.82+.25*u,sin(PI*u));
+    }
+    show('spark1',0);show('spark2',0);show('spark3',0);
+    tilt=-12+2.5*breath;nod=6+2*breath;lookX=0;lookY=2;
+    eyes='rest';mouth='smile';
   } else if(kind==='tea') {
     // Two small sips and a contented sigh.
     const lift=pulse(.63,1.48,3.27,4.12);
@@ -3183,6 +3613,7 @@ function drawNayuta(kind,t,draw) {
     spark(1,123,36,1.31,1.02);spark(2,169,56,3.89,1);spark(3,210,69,4.11,.72);
   }
   const blinkStart=eyes==='open'&&((t>1.4&&t<1.53)||(t>5.23&&t<5.36));if(blinkStart)eyes='rest';
+  if(eyes==='open'&&t>3.05&&t<3.65&&kind!=='sleep')eyes='wink';
   const closed=eyes==='laugh'||eyes==='rest';
   draw('nw-eyes',{opacity:closed?0:1,transform:`translate(${f(lookX)} ${f(lookY)})`});
   show('nw-open',eyes==='wink'?0:1);
@@ -3240,9 +3671,9 @@ function playNayuta(host,kind,finished=null,still=false) {
 const breakArtwork=(document.getElementById('lounge-walker')?.innerHTML||'')
   .replace(/(id="|#)nw-/g,'$1show-');
 function nayutaGallery() {
-  const choices=[['fish',tr('钓鱼','Fishing'),'fish'],['tea',tr('喝茶','Tea'),'mug'],['chess',tr('下棋','Chess'),'rook']];
+  const choices=[['fish',tr('钓鱼','Fishing'),'fish'],['badminton',tr('打羽球','Badminton'),'fish'],['food',tr('吃美食','Food'),'mug'],['sleep',tr('睡觉','Sleep'),'rook'],['tea',tr('喝茶','Tea'),'mug'],['chess',tr('下棋','Chess'),'rook']];
   return `<section class="nb-gallery" aria-labelledby="nb-title">
-    <div class="nb-caption"><h3 id="nb-title">${tr('那由多的休闲时光','Nayuta’s break')}</h3>
+    <div class="nb-caption"><h3 id="nb-title">${tr('女神的休闲时光','Lounge Lady’s break')}</h3>
       <button type="button" class="nb-again" data-break="again"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 .8 7"/></svg>${tr('重播','Replay')}</button>
     </div>
     <div class="nb-view" role="img">
@@ -3305,9 +3736,12 @@ function mountNayutaGallery() {
   const stage=gallery.querySelector('.nb-view');
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const names={
-    fish:tr('那由多在池塘里钓到一条金鱼。','Nayuta reels in a golden fish.'),
-    tea:tr('那由多捧着热茶，满足地喝了两口。','Nayuta takes two sips of tea and smiles.'),
-    chess:tr('那由多把车移到 a8，将死对手。','Nayuta moves her rook to a8 for checkmate.')
+    fish:tr('女神正在优雅钓鱼。','The lady reels in a golden fish.'),
+    badminton:tr('女神正在潇洒打羽球！','The lady smashes a shuttlecock!'),
+    food:tr('女神正在享用热腾腾的美食。','The lady enjoys delicious ramen.'),
+    sleep:tr('女神正在香甜小憩。','The lady takes a cozy nap.'),
+    tea:tr('女神捧着热茶，满足地浅酌。','The lady sips warm tea and winks.'),
+    chess:tr('女神把车移到 a8，将死对手。','The lady moves her rook to a8 for checkmate.')
   };
   let kind='fish',cancel;
   function play() {
@@ -3403,7 +3837,7 @@ function startLoungeWalk() {
   let choices=[],visits=0,held=false;
   // Park toward the nearer edge of an open lane. The whole prop must fit on
   // the other side, measured from the centre of the same 124 x 144 figure.
-  const turns=['fish','tea','chess'];
+  const turns=['badminton','food','fish','sleep','tea','chess'];
   let count=0,rested=false,scene=null,parking=null;
   function breakSpot(l,from,kind) {
     const width=breakWidths[kind],left=l.lo-l.size*62/144,right=l.hi+l.size*62/144;
@@ -3457,8 +3891,8 @@ function startLoungeWalk() {
     idle(visits++%3===0);
   }
   function label() {
-    const name={fish:tr('钓鱼','Fishing'),tea:tr('喝茶','Tea break'),chess:tr('下棋','Chess')}[actor.dataset.scene];
-    actor.title=paused?tr('让小那由多继续散步','Let Nayuta walk'):(name?name+' · ':'')+tr('让小那由多休息','Pause Nayuta');
+    const name={fish:tr('钓鱼','Fishing'),badminton:tr('打羽球','Badminton'),food:tr('吃美食','Food'),sleep:tr('睡觉','Sleep'),tea:tr('喝茶','Tea break'),chess:tr('下棋','Chess')}[actor.dataset.scene];
+    actor.title=paused?tr('让女神继续散步','Let her walk'):(name?name+' · ':'')+tr('让女神休息','Pause her');
     actor.setAttribute('aria-label',actor.title);
   }
   function interrupt() {
