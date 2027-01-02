@@ -35,7 +35,7 @@ node src/tests/render-smoke.mjs
 node src/tests/dev-server.mjs
 ```
 
-The dev server uses an ephemeral in-memory database with randomly generated test-only PINs. Real production requires the existing D1 binding `DB`, plus Worker runtime Secrets `LOUNGE_MEMBER_PINS` and `LOUNGE_AUTH_KEY`. Keep all values outside Git; test previews use isolated databases and test-only credentials. Production starts with no fake posts and fails closed if credentials or DB are missing.
+The dev server uses an ephemeral in-memory database with randomly generated test-only PINs. Production binds the existing `doomsday` D1 database as `DB` in Wrangler configuration, plus Worker runtime Secrets `LOUNGE_MEMBER_PINS` and `LOUNGE_AUTH_KEY`. Keep all values outside Git; the empty `previews` block intentionally leaves previews in local demonstration mode unless an isolated test database and test-only credentials are configured. Production starts with no fake posts and fails closed if credentials or DB are missing.
 
 ## Contribution workflow
 Follow [SKILL.md](./SKILL.md), [AGENTS.md](./AGENTS.md), [CONTRIBUTING.md](./CONTRIBUTING.md) and [HANDOFF.md](./HANDOFF.md). Contributors use a fork and feature branch; owner uses a feature branch. PR to `main`, confirm the Cloudflare Workers Builds status and test Preview, then KH approves the merge. Never directly push to main or manually deploy code.

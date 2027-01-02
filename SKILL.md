@@ -28,7 +28,7 @@ This repository is the **single source of truth** for **男人们的秘密花园
 ## 2. Cloudflare Workers & D1 Red Lines
 - **Keep `wrangler.jsonc` intact:** preserve `"previews": {}`, `"main": "src/worker.js"`, `"assets.binding": "ASSETS"`, and `"assets.run_worker_first": ["/api/*"]`.
 - **Never add a fake or placeholder `database_id` to `wrangler.jsonc`** — it breaks Cloudflare PR preview builds.
-- **Keep the D1 binding variable name as `DB`** (`src/worker.js` expects `env.DB`).
+- **Keep the D1 binding variable name as `DB`** (`src/worker.js` expects `env.DB`). The verified real production D1 binding is declared at the top level of `wrangler.jsonc` (owner-approved V2). Preserve it; never substitute a guessed ID. Keep Preview isolated (currently empty `previews: {}`, demo-only); add only a separate test database with explicit owner approval.
 - **Preserve graceful `localStorage` fallback** in `index.html` when opened directly via `file://` or when D1 is not bound.
 
 ---
