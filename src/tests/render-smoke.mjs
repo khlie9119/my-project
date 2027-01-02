@@ -1,0 +1,12 @@
+import vm from 'node:vm';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const app={innerHTML:''}, modal={open:false,addEventListener(){},showModal(){this.open=true},close(){this.open=false}},mc={innerHTML:''};
+const storage=new Map();
+const doc={querySelector(s){return ({'#app':app,'#modal':modal,'#modal-content':mc})[s]||null},addEventListener(){},documentElement:{lang:'zh'},activeElement:null};
+const ctx=vm.createContext({document:doc,window:{scrollY:0,scrollTo(){}},location:{protocol:'file:'},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},console,crypto:globalThis.crypto,setInterval:()=>1,clearInterval(){},setTimeout:()=>1,clearTimeout(){}});
+const source=fs.readFileSync('garden.js','utf8');
+vm.runInContext(source,ctx);assert.ok(app.innerHTML.includes('login-form'));assert.ok(app.innerHTML.includes('Vernon 修仙人'));
+const results=await vm.runInContext('(async()=>{await enter("kh");const output={};for(const t of TABS){await changeTab(t[0]);output[t[0]]=app.innerHTML;}compose(false);output.compose=mc.innerHTML;closeModal();profile();output.profile=mc.innerHTML;return output})()',ctx);
+for(const name of ['home','tree','games','plans','memories','crew','compose','profile'])assert.ok(results[name]?.length>200,name);
+console.log('PASS: demo initialization and generation of all six tabs, composer and profile (DOM stub; not visual browser testing)');
