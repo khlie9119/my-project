@@ -4,8 +4,8 @@
 
 ## 1. Repository & Account Rules
 - **Remote repo:** `https://github.com/khlie9119/my-project.git` (public)
-- **Local folder:** `C:\Users\lieli\Documents\my-project`
-- **Git identity (LOCAL ONLY):** Always keep `--local` `user.name` as `khlie9119` and `user.email` as `lierencekh@gmail.com`. Do **not** modify `--global` git config or mix with any work/company Git account.
+- **Local folder:** Use your own checkout of this repository.
+- **Git identity (LOCAL ONLY):** Configure your own authorized Git identity per checkout. Do not modify global git config or mix with work/company Git accounts.
 - **Branch workflow:** Always work on a feature branch (`kh/<topic>`) off `main`, open a Pull Request, wait for Cloudflare Preview check (`Workers Builds: doomsday-garden`) to pass, then merge to `main`. `main` is protected by a classic branch protection rule (PR required, 1 approval, required status check).
 - **Working across 2 PCs:** Pull/fetch before editing; commit & push before switching computers.
 
